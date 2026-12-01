@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
     <title>Dzień 6</title>
-	<script>const haslo = "Krzyzoóowka";</script>
+	<script>const haslo = "KrzyżówkakwóżyzrK";</script>
 	<script src="../../js/main.js" defer></script>
     <style>
         .krzyzowka-polowka
@@ -47,12 +47,26 @@
             background-color: #122424;
             border-color: #0000004e;
             border-width: 3px;
-            color: #D33923;
+            color: #dadada;
         }
 
         h2:hover
         {
             text-decoration: underline;
+        }
+
+        .przyciski
+        {
+            display: flex;
+            justify-content: space-around
+        }
+
+        button
+        {
+            border: 1px solid rgb(99, 99, 99);
+            border-radius: 3px;
+            background: none;
+            padding: 3px 25px;
         }
     </style>
 </head>
@@ -295,7 +309,7 @@
         </div>
         <div class="hasla-polowka">
             <div style="background-color: rgba(12,24,24,.9); padding: 20px;">
-                <p style="font-size: small;">
+                <p style="font-size: small; padding-bottom: 10px; text-align: justify;">
                     1. Druga najlepsza chrześcijańska konferencja, która odbyła się w listopadzie 2025 roku.,
                     2. Nazwisko fikcyjnej postaci, której znajomością próbowała mnie poderwać Ola,
                     3. Nazwa miejscowości leżącej nad morzem, w której kilkukrotnie byliśmy,
@@ -306,9 +320,11 @@
                     8. Tytuł filmu z Tomem Hanksem, w którym główna postać utknęła na lotnisku,
                     9. Nazwisko naszej "ulubionej" wokalistki,
                     10. Kto rzekomo zjadł Oli tort na jej 18. urodzinach.
-                    <br>Podpowiedź: aby zresetować całą krzyżówkę − odśwież stronę.
                 </p>
-                <button style="border: none; background: none;" onclick="klikniecie()"><h2 style="color: white; display: inline; font-size: xx-large;">> Sprawdź</h2></button>
+                <div class="przyciski">
+                    <button onclick="klikniecie()"><h2 style="color: white; display: inline; font-size: large;">Sprawdź</h2></button>
+                    <button onclick="wyczysc()"><h2 style="color: white; display: inline; font-size: large;">Wyczyść</h2></button>
+                </div>
             </div>
         </div>
     </div>
@@ -371,6 +387,14 @@
             else
             {
                 alert("Przykro mi... coś się nie zgadza...")
+            }
+        }
+
+        function wyczysc()
+        {
+            for (let i = 1; i <= 74; i++)
+            {
+                document.getElementById(i).value = "";
             }
         }
         

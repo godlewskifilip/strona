@@ -3,18 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
-    <title>Dzień #####</title>
-	<script>const haslo = "#####";</script>
-	<script src="js/main.js" defer></script>
+    <title>Dzień 8</title>
+	<script>const haslo = "am-am";</script>
+	<script src="../../js/main.js" defer></script>
+    <style>
+        button
+        {
+            background: none;
+            border: none;
+            outline: none;
+            margin: none;
+        }
+
+        input::placeholder
+        {
+            color: white;
+            opacity: 0.5;
+        }
+
+        input
+        {
+            margin-top: 50px;
+            width: 100%;
+            display: inline;
+            appearance: none;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-bottom: 2px dotted #121212;
+            outline: none;
+            box-shadow: none;
+            font-size: medium;
+
+            margin: 0;
+            padding: 5px;
+
+            color: #ffffff;
+
+            border-radius: 0;
+            text-align: center;
+            height: 50px;
+        }
+
+        h3
+        {
+            font-size: medium;
+            color: #eeeeee;
+            text-decoration: underline;
+        }
+
+        div.formularz
+        {
+            background-color: rgba(12,24,24,.9);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+    </style>
 </head>
 <body>
     <main>
-        
+        <div class="calyEkran" style="flex-direction: row;">
+            <img id="zdjecie" src="zdjecie0.png" style="box-shadow: 20px 20px 20px rgba(0,0,0,0.5);">
+            <div class="formularz">
+                <h2>Wpisz poniżej,
+                <br>skąd to jedzonko:</h2>
+                <br><br>
+                <input type="text" id="pyt" placeholder="np. KFC">
+                <br>
+                <button onclick="sprawdz()">
+                    <h3>
+                        Sprawdź
+                    </h3>
+                </button>
+            </div>
+        </div>
 	</main>
+    <script>
+        const zdjecia = [
+            "zdjecie0.png",
+            "zdjecie1.png",
+            "zdjecie2.png",
+            "zdjecie3.png",
+            "zdjecie4.png",
+            "zdjecie5.png",
+            "zdjecie6.png",
+            "zdjecie7.png",
+            "zdjecie8.png",
+            "zdjecie9.png"
+        ]
+        let aktualnyIndex=0;
+        const obraz = document.getElementById("zdjecie");
+        function sprawdz()
+        {
+            let odpowiedz = document.getElementById("pyt").value.trim().toLowerCase().replace(/\s/g, "");
+            if (aktualnyIndex == 0)
+            {
+                if (odpowiedz == "kfc")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                    document.getElementById("pyt").placeholder = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 1)
+            {
+                if (odpowiedz == "koku" || odpowiedz == "kokusushi" || odpowiedz == "sushiburger" || odpowiedz == "burgersushi")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 2)
+            {
+                if (odpowiedz == "napoli")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 3)
+            {
+                if (odpowiedz == "vabene" || odpowiedz == "bene" || odpowiedz == "va")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                }
+            }
+            else if (aktualnyIndex == 4)
+            {
+                if (odpowiedz == "sienna" || odpowiedz == "kzsienna" || odpowiedz == "baza" || odpowiedz == "bazacentrum")
+                {
+                    document.documentElement.innerHTML = `
+                        <!DOCTYPE html>
+                        <html lang="pl">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                            <link rel="stylesheet" href="../../css/style.css">
+                            <link rel="preconnect" href="https://fonts.googleapis.com">
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                            <link rel="preconnect" href="https://fonts.googleapis.com">
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                            <link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+                            <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+                            <title>Udało ci się!</title>
+                        </head>
+                        <body style="display: block !important;">
+                            <main>
+                                <div class="calyEkran">
+                                    <h1 style="background-color: rgba(12,24,24,.9); padding: 20px 50px 20px 20px; border-radius: 20px;">Udało ci się!</h1>
+                                </div>
+                            </main>
+                        </body>
+                    `;
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+        }
+    </script>
 </body>
 </html>

@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
 
     <title>Dzień 2</title>
 	<script>const haslo = "kliknijSobie!";</script>
@@ -16,26 +16,89 @@
         {
             --rozmiar-tekstu: 11;
         }
+
+        button
+        {
+            font-size: large;
+            padding: 1px 3px;
+        }
+
+        body , html
+        {
+            background-color: white;
+            background-image: none;
+        }
     </style>
 </head>
 <body>
     <main>
-        <div class="calyEkran" style="flex-direction: column;">
+        <div class="calyEkran" style="padding: 0px; flex-direction: column;">
             <button style="padding: 2px;" id="przycisk" onclick="klikniecie()">Kliknij sobie ></button>
         </div>
-        <p style="position: fixed; left: 20px; bottom: 20px; font-size: calc(var(--rozmiar-tekstu) * 1px); background-color: rgba(0, 0, 0, 0.5); border-radius: 10%; padding: 1%;" id="wynik">Wynik: 0</p>
+        <div class="sklep" style="width: 100%; background-color: rgba(12,24,24,.9); padding: 20px; display: flex; flex-direction: row; justify-content: space-evenly;">
+            <p id="wynik">Wynik: 0</p>
+            <button id="tenOdTla" onclick="kuptlo()">Kup tło (20 k)</button>
+            <button id="tenOdCzcionki" onclick="kupczc()">Kup lepszą czcionkę (50 k)</button>
+            <button id="tenOdPrzycisku" onclick="kupprz()">Kup lepszy przycisk (80 k)</button>
+        </div>
 	</main>
     <script>
         let klikniecia = 0;
-        let rozmiar = 11;
         function klikniecie()
         {
             klikniecia++;
             document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
-            if (klikniecia>=100)
+        }
+
+        function kuptlo()
+        {
+            if (klikniecia>=20)
             {
-                document.querySelector("p").style.fontSize=rozmiar+"px";
-                rozmiar++;
+                klikniecia = klikniecia - 20;
+                document.body.style.backgroundImage = "url('../../img/tlo.jpg')";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("tenOdTla").style.display = "none";
+            }
+            else
+            {
+                alert("Niewystarczające środki! (Za mało kliknięć)")
+            }
+        }
+
+        function kupczc()
+        {
+            if (klikniecia>=50)
+            {
+                klikniecia = klikniecia - 50;
+                document.getElementById("przycisk").innerHTML = "<h1>Kliknij sobie ></h1>";
+                document.getElementById("przycisk").style.fontSize = "5rem";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("tenOdCzcionki").style.display = "none";
+            }
+            else
+            {
+                alert("Niewystarczające środki! (Za mało kliknięć)")
+            }
+        }
+
+        function kupprz()
+        {
+            if (klikniecia>=80)
+            {
+                klikniecia = klikniecia - 80;
+                document.getElementById("przycisk").style.backgroundColor = "#123934";
+                document.getElementById("przycisk").style.outline = "#000000";
+                document.getElementById("przycisk").style.border = "none";
+                document.getElementById("przycisk").style.boxShadow = "5px 5px 5px rgba(0,0,0,0.7)";
+                document.getElementById("przycisk").style.borderRadius = "20px";
+                document.getElementById("przycisk").style.padding = "40px";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("tenOdPrzycisku").style.display = "none";
+            }
+            else
+            {
+                alert("Niewystarczające środki! (Za mało kliknięć)")
             }
         }
     </script>
