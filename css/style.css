@@ -1,0 +1,129 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Lato', sans-serif;
+}
+
+html, body
+{
+    color: #fefefe;
+    height: 100%;
+    background-image: url(../img/tlo.jpg);
+    background-position: center;
+    background-size: 300px;
+    background-repeat: repeat;
+}
+
+body
+{
+    display: none;
+}
+
+h1
+{
+    font-size: 10rem;
+    color: #D33923;
+	text-shadow: 2px 2px 2px rgba(0,0,0,1);
+    font-family: "Gwendolyn", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.akapitTekstu
+{
+    width: 100%;
+    display: flex;
+    padding: 5% 10% 5% 10%;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+h2
+{
+    font-weight: 300; /* cieńki */
+    font-size: clamp(1.2rem, 3vw, 3.5rem);
+}
+
+h3
+{
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+p
+{
+    line-height: 1.4;
+    font-size: clamp(1rem, 3vw, 1.8rem);
+}
+
+a
+{
+    text-decoration: none; /* bez podkreślenia */
+    transition: color 200ms ease;
+    color: #fefefe;
+}
+
+a:hover 
+{
+    text-decoration: underline;
+}
+
+::selection /* zaznaczanie tekstu za pomocą myszki */
+{
+    color: #ffffff;
+    background-color: #D33923;
+}
+
+.dwaElementy
+{
+    gap: 5%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    align-content: center;
+    padding: 0% 10% 5% 10%;
+    background-color: var(--kolorTla);
+    min-height: clamp(300px, 50vh, 600px);
+}
+
+.elementPolowa
+{
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    line-height: 1.5;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.elementPolowa img
+{ 
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: filter 0.3s ease;
+}
+
+.calyEkran
+{
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 2%;
+}
+
+.calyEkran img
+{
+    max-height: 600px;
+}
+
+button:hover
+{
+    cursor: pointer;
+}

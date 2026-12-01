@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <title>Dzień 4</title>
+	<script>const haslo = "puzzlepuzzle";</script>
+	<script src="../../js/main.js" defer></script>
+    <style>
+        .pl
+        {
+            width: 50%;
+            height: 100%;
+        }
+
+        .panel
+        {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .panel-wew
+        {
+            background-color: rgba(12,24,24,.9);
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .puzzle-board
+        {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            width: min(90vw, 600px);
+            aspect-ratio: 1 / 1;
+            margin: auto;
+            background: #122424;
+            border: 3px solid #122424;
+        }
+
+        .puzzle-slot
+        {
+            position: relative;
+            background: #122424;
+            overflow: hidden;
+        }
+
+        .puzzle-slot.correct
+        {
+            outline: 2px solid #aaaaaa;
+            outline-offset: -2px;
+        }
+
+        .puzzle-pieces
+        {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+        }
+
+        .puzzle-piece
+        {
+            width: 110px;
+            aspect-ratio: 1 / 1;
+            background-image: url("zdjecie.png");
+            background-size: 300% 300%;
+            cursor: grab;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px #0003;
+            touch-action: none;
+        }
+
+        .puzzle-piece:active
+        {
+            cursor: grabbing;
+        }
+
+        .puzzle-piece.used
+        {
+            visibility: hidden;
+        }
+
+        .puzzle-slot .puzzle-piece
+        {
+            width: 100%;
+            height: 100%;
+            border: none;
+            box-shadow: none;
+            cursor: default;
+        }
+
+        #puzzleInfo
+        {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="calyEkran" style="padding: 0px;">
+            <div class="pl">
+                <div id="puzzleBoard" class="puzzle-board"></div>
+            </div>
+            <div class="panel">
+                <div class="panel-wew">
+                    <h2 style="font-size: xx-large;" id="puzzleInfo">Przeciągaj elementy myszką na planszę.</h2>
+                    <div id="puzzlePieces" class="puzzle-pieces"></div>
+                </div>
+            </div>
+        </div>
+	</main>
+    <script>
+        const obrazek = "zdjecie.png";
+        const rozmiar = 3;
+        const liczbaPuzzli = 9;
+
+        const plansza = document.getElementById("puzzleBoard");
+        const elementy = document.getElementById("puzzlePieces");
+        const info = document.getElementById("puzzleInfo");
+
+        let ulozone = 0;
+
+        // Tworzenie pustych pól planszy
+        for (let i = 0; i < liczbaPuzzli; i++) {
+            const slot = document.createElement("div");
+
+            slot.classList.add("puzzle-slot");
+            slot.dataset.index = i;
+
+            plansza.appendChild(slot);
+        }
+
+        // Tworzenie elementów puzzli
+        let kolejnosc = Array.from(
+            { length: liczbaPuzzli },
+            (_, i) => i
+        );
+
+        // Losowanie kolejności
+        kolejnosc.sort(() => Math.random() - 0.5);
+
+        kolejnosc.forEach(index => {
+            const puzzle = document.createElement("div");
+
+            puzzle.classList.add("puzzle-piece");
+            puzzle.draggable = true;
+            puzzle.dataset.index = index;
+
+            // Ustawienie odpowiedniego fragmentu zdjęcia
+            const kolumna = index % rozmiar;
+            const wiersz = Math.floor(index / rozmiar);
+
+            puzzle.style.backgroundPosition =
+                `${kolumna * 50}% ${wiersz * 50}%`;
+
+            puzzle.style.backgroundImage = `url("${obrazek}")`;
+
+            elementy.appendChild(puzzle);
+        });
+
+        // Przeciąganie puzzli
+        document.addEventListener("dragstart", function(e) {
+            if (e.target.classList.contains("puzzle-piece")) {
+                e.dataTransfer.setData(
+                    "text/plain",
+                    e.target.dataset.index
+                );
+
+                // Zapamiętujemy element, który przeciągamy
+                e.dataTransfer.effectAllowed = "move";
+            }
+        });
+
+        // Pozwolenie na upuszczanie
+        document.addEventListener("dragover", function(e) {
+            if (e.target.closest(".puzzle-slot")) {
+                e.preventDefault();
+            }
+        });
+
+        // Upuszczanie puzzli na pola
+        document.addEventListener("drop", function(e) {
+            const slot = e.target.closest(".puzzle-slot");
+
+            if (!slot) return;
+
+            e.preventDefault();
+
+            const index = Number(
+                e.dataTransfer.getData("text/plain")
+            );
+
+            const puzzle = document.querySelector(
+                `.puzzle-piece[data-index="${index}"]`
+            );
+
+            if (!puzzle) return;
+
+            // Jeśli pole było zajęte, oddaj poprzedni element do puli
+            const poprzedni = slot.querySelector(".puzzle-piece");
+
+            if (poprzedni) {
+                elementy.appendChild(poprzedni);
+                poprzedni.classList.remove("used");
+            }
+
+            // Umieszczamy nowy element na planszy
+            slot.appendChild(puzzle);
+
+            // Sprawdzenie poprawności
+            sprawdzPuzzle();
+        });
+
+        // Sprawdzanie układu
+        function sprawdzPuzzle() {
+            ulozone = 0;
+
+            document.querySelectorAll(".puzzle-slot").forEach(slot => {
+                const puzzle = slot.querySelector(".puzzle-piece");
+
+                slot.classList.remove("correct");
+
+                if (puzzle && puzzle.dataset.index === slot.dataset.index) {
+                    slot.classList.add("correct");
+                    ulozone++;
+                }
+            });
+
+            document.getElementById("puzzleInfo").innerHTML = `Poprawnie ułożone: ${ulozone}/${liczbaPuzzli}`;
+
+            // Wygrana
+            if (ulozone === liczbaPuzzli) {
+                info.textContent = "Udało się! ❤️ Wszystkie puzzle ułożone!";
+                document.getElementById("powygranej").innerHTML = `.puzzle-slot.correct{ outline: 0px !important; }`;
+                alert("Udało Ci się ułożyć nasze zdjęcie! ❤️");
+            }
+        }
+    </script>
+    <style id="powygranej">
+    </style>
+</body>
+</html>

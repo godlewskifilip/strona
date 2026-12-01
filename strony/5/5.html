@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <title>Dzień 5</title>
+	<script>const haslo = "tierLista1D";</script>
+	<script src="../../js/main.js" defer></script>
+    <style>
+        .pl
+        {
+            width: 60%;
+            height: 100%;
+            padding: 50px;
+        }
+
+        .panel
+        {
+            width: 30%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .panel-wew
+        {
+            background-color: rgba(12,24,24,.9);
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .tier-list
+        {
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .tier-row
+        {
+            display: flex;
+            min-height: 100px;
+            border-bottom: 2px solid #404040;
+        }
+
+        .tier-label
+        {
+            width: 100px;
+            min-width: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 35px;
+            font-weight: bold;
+            color: #122424;
+        }
+
+        .tier-content
+        {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(5, 90px);
+            grid-auto-rows: 90px;
+            gap: 5px;
+            align-content: start;
+            padding: 5px;
+            background-color: rgba(12, 24, 24, 0.6);
+        }
+
+        .tier-S
+        {
+            background-color: #ff7f7f;
+        }
+
+        .tier-A
+        {
+            background-color: #ffbf7f;
+        }
+
+        .tier-B
+        {
+            background-color: #ffdf7f;
+        }
+
+        .tier-C
+        {
+            background-color: #ffff7f;
+        }
+
+        .tier-D
+        {
+            background-color: #bfff7f;
+        }
+
+        .tier-E
+        {
+            background-color: #7fffff;
+        }
+
+        .tier-F
+        {
+            background-color: #7fbfff;
+        }
+
+        .tier-piece
+        {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            display: block;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-drag: element;
+        }
+
+        .tier-piece:active
+        {
+            cursor: grabbing;
+        }
+
+        /* Pula zdjęć */
+        .pula
+        {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .pula .tier-piece
+        {
+            cursor: grab;
+        }
+
+        /* Podświetlenie miejsca podczas przeciągania */
+        .tier-content.drag-over , .pula.drag-over
+        {
+            outline: 2px dashed white;
+            outline-offset: -3px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="calyEkran" style="padding: 0px;">
+            <div class="pl">
+                <div class="tier-list">
+                    <div class="tier-row" data-tier="S">
+                        <div class="tier-label tier-S">S</div>
+                        <div class="tier-content" data-tier="S"></div>
+                    </div>
+
+                    <div class="tier-row" data-tier="A">
+                        <div class="tier-label tier-A">A</div>
+                        <div class="tier-content" data-tier="A"></div>
+                    </div>
+
+                    <div class="tier-row" data-tier="B">
+                        <div class="tier-label tier-B">B</div>
+                        <div class="tier-content" data-tier="B"></div>
+                    </div>
+
+                    <div class="tier-row" data-tier="C">
+                        <div class="tier-label tier-C">C</div>
+                        <div class="tier-content" data-tier="C"></div>
+                    </div>
+
+                    <div class="tier-row" data-tier="D">
+                        <div class="tier-label tier-D">D</div>
+                        <div class="tier-content" data-tier="D"></div>
+                    </div>
+
+                    <div class="tier-row" data-tier="E">
+                        <div class="tier-label tier-E">E</div>
+                        <div class="tier-content" data-tier="E"></div>
+                    </div>
+
+                    <div class="tier-row" data-tier="F">
+                        <div class="tier-label tier-F">F</div>
+                        <div class="tier-content" data-tier="F"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-wew">
+                    <div id="pula" class="pula"></div>
+                </div>
+            </div>
+        </div>
+	</main>
+    <script>        
+        const zdjecia =
+        [
+            "1.jpg",
+            "2.jpg",
+            "3.jpg",
+            "4.jpg",
+            "5.jpg",
+            "6.jpg",
+            "7.jpg",
+            "8.jpg",
+            "9.jpg",
+            "10.jpg",
+            "11.jpg",
+            "12.jpg"
+        ];
+
+        const pula = document.getElementById("pula");
+
+        // Losowanie kolejności zdjęć
+        const kolejnosc = [...zdjecia];
+
+        kolejnosc.sort(() => Math.random() - 0.5);
+
+        // Tworzenie zdjęć
+        kolejnosc.forEach((src, index) => {
+            const obraz = document.createElement("img");
+
+            obraz.src = src;
+            obraz.classList.add("tier-piece");
+            obraz.draggable = true;
+            obraz.dataset.id = index;
+
+            pula.appendChild(obraz);
+        });
+
+        // Rozpoczęcie przeciągania
+        document.addEventListener("dragstart", function(e) {
+            if (!e.target.classList.contains("tier-piece")) return;
+
+            // Można przeciągać tylko zdjęcia z puli
+            if (e.target.parentElement !== pula) {
+                e.preventDefault();
+                return;
+            }
+
+            e.dataTransfer.setData("text/plain", e.target.dataset.id);
+            e.dataTransfer.effectAllowed = "move";
+        });
+
+        // Podświetlenie tieru, nad którym znajduje się zdjęcie
+        document.querySelectorAll(".tier-content").forEach(tier => {
+            tier.addEventListener("dragover", function(e) {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = "move";
+                tier.classList.add("drag-over");
+            });
+
+            tier.addEventListener("dragleave", function(e) {
+                tier.classList.remove("drag-over");
+            });
+
+            // Upuszczanie zdjęcia
+            tier.addEventListener("drop", function(e) {
+                e.preventDefault();
+                tier.classList.remove("drag-over");
+
+                const id = e.dataTransfer.getData("text/plain");
+
+                const obraz = document.querySelector(
+                    `.tier-piece[data-id="${id}"]`
+                );
+
+                if (!obraz) return;
+
+                // Zabezpieczenie: można przypisać tylko zdjęcie z puli
+                if (obraz.parentElement !== pula) return;
+
+                // Przypisanie do tieru
+                tier.appendChild(obraz);
+
+                // Blokada dalszego przeciągania
+                obraz.draggable = false;
+                obraz.style.cursor = "default";
+            });
+        });
+
+        // Opcjonalne podświetlenie puli
+        pula.addEventListener("dragover", function(e) {
+            e.preventDefault();
+            pula.classList.add("drag-over");
+        });
+
+        pula.addEventListener("dragleave", function() {
+            pula.classList.remove("drag-over");
+        });
+
+        pula.addEventListener("drop", function(e) {
+            e.preventDefault();
+            pula.classList.remove("drag-over");
+        });
+    </script>
+    <style>
+
+    </style>
+</body>
+</html>

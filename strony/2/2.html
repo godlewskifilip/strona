@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <title>Dzień 2</title>
+	<script>const haslo = "kliknijSobie!";</script>
+	<script src="../../js/main.js" defer></script>
+    <style>
+        :root
+        {
+            --rozmiar-tekstu: 11;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="calyEkran" style="flex-direction: column;">
+            <button style="padding: 2px;" id="przycisk" onclick="klikniecie()">Kliknij sobie ></button>
+        </div>
+        <p style="position: fixed; left: 20px; bottom: 20px; font-size: calc(var(--rozmiar-tekstu) * 1px); background-color: rgba(0, 0, 0, 0.5); border-radius: 10%; padding: 1%;" id="wynik">Wynik: 0</p>
+	</main>
+    <script>
+        let klikniecia = 0;
+        let rozmiar = 11;
+        function klikniecie()
+        {
+            klikniecia++;
+            document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+            if (klikniecia>=100)
+            {
+                document.querySelector("p").style.fontSize=rozmiar+"px";
+                rozmiar++;
+            }
+        }
+    </script>
+</body>
+</html>
