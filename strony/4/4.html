@@ -11,6 +11,7 @@
     <title>Dzień 4</title>
 	<script>const haslo = "zżźZŻŹ";</script>
 	<script src="../../js/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
     <style>
         .pl
         {
@@ -245,6 +246,7 @@
                 info.textContent = "Udało się! ❤️ Wszystkie puzzle ułożone!";
                 document.getElementById("powygranej").innerHTML = `.puzzle-slot.correct{ outline: 0px !important; }`;
                 alert("Udało Ci się ułożyć nasze zdjęcie! ❤️");
+                fajerwerki();
             }
         }
     </script>

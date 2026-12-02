@@ -28,3 +28,29 @@ else
 {
     document.body.style.display = "block";
 }
+
+function fajerwerki() {
+    confetti({
+        particleCount: 150,
+        spread: 100,
+        startVelocity: 45,
+        origin: { y: 0.6 },
+        colors: ["#ff0000", "#ffd700", "#00ff00", "#0099ff", "#ff00ff"]
+    });
+
+    setTimeout(() => {
+        confetti({
+            particleCount: 100,
+            spread: 150,
+            startVelocity: 35,
+            origin: { x: 0.1, y: 0.6 }
+        });
+
+        confetti({
+            particleCount: 100,
+            spread: 150,
+            startVelocity: 35,
+            origin: { x: 0.9, y: 0.6 }
+        });
+    }, 300);
+}
