@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
     <title>Dzień 3</title>
-	<script>const haslo = "geoGuessr?";</script>
+	<script>const haslo = "nieZgadniesz";</script>
 	<script src="../../js/main.js" defer></script>
     <style>
         button
@@ -76,7 +76,7 @@
                 <h2>Wpisz poniżej,
                 <br>co to za miejsce:</h2>
                 <br><br>
-                <input type="text" id="pyt" placeholder="np. Dobromierz / Tama">
+                <input type="text" id="pyt" placeholder="wpisz: Berlin">
                 <br>
                 <button onclick="sprawdz()">
                     <h3>
@@ -92,7 +92,12 @@
             "zdjecie1.png",
             "zdjecie2.png",
             "zdjecie3.png",
-            "zdjecie4.png"
+            "zdjecie4.png",
+            "zdjecie5.png",
+            "zdjecie6.png",
+            "zdjecie7.png",
+            "zdjecie8.png",
+            "zdjecie9.png"
         ]
         let aktualnyIndex=0;
         const obraz = document.getElementById("zdjecie");
@@ -101,17 +106,17 @@
             let odpowiedz = document.getElementById("pyt").value.trim().toLowerCase().replace(/\s/g, "");
             if (aktualnyIndex == 0)
             {
-                if (odpowiedz == "tama" || odpowiedz == "dobromierz")
+                if (odpowiedz == "berlin")
                 {
                     aktualnyIndex++;
-                    alert("Poprawna odpowiedź! ❤️");
+                    alert("Powodzenia w kolejnych przykładach!");
                     obraz.src = zdjecia[aktualnyIndex];
                     document.getElementById("pyt").value = "";
                     document.getElementById("pyt").placeholder = "";
                 }
                 else 
                 {
-                    alert("Niepoprawna odpowiedź! 😔");
+                    alert("xd wpisz Berlin");
                     document.getElementById("pyt").value = "";
                 }
             }
@@ -132,7 +137,7 @@
             }
             else if (aktualnyIndex == 2)
             {
-                if (odpowiedz == "berlin")
+                if (odpowiedz == "tama" || odpowiedz == "dobromierz")
                 {
                     aktualnyIndex++;
                     alert("Poprawna odpowiedź! ❤️");
@@ -157,11 +162,87 @@
                 else 
                 {
                     alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
                 }
             }
             else if (aktualnyIndex == 4)
             {
                 if (odpowiedz == "sienna" || odpowiedz == "kzsienna" || odpowiedz == "baza" || odpowiedz == "bazacentrum")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 5)
+            {
+                if (odpowiedz == "tropicalisland" || odpowiedz == "tropicalislands")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 6)
+            {
+                if (odpowiedz == "uklaudyny" || odpowiedz == "klaudyny" || odpowiedz == "ulklaudyny")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 7)
+            {
+                if (odpowiedz == "salavip")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 8)
+            {
+                if (odpowiedz == "praga" || odpowiedz == "mostkarola")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 9)
+            {
+                if (odpowiedz == "radwanice" || odpowiedz == "wujekmariusz" || odpowiedz == "uwujka" || odpowiedz == "wujekmariuszciociamonika" || odpowiedz == "podwroclawiem" || odpowiedz == "obokwroclawia" || odpowiedz == "okolicewroclawia" || odpowiedz == "wokolicachwroclawia")
                 {
                     document.documentElement.innerHTML = `
                         <!DOCTYPE html>
