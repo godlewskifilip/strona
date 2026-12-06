@@ -138,7 +138,7 @@
             }
             else if (aktualnyIndex == 2)
             {
-                if (odpowiedz == "napoli")
+                if (odpowiedz == "sonhao" || odpowiedz == "wietnam" || odpowiedz == "vietnam")
                 {
                     aktualnyIndex++;
                     alert("Poprawna odpowiedź! ❤️");
@@ -148,10 +148,24 @@
                 else 
                 {
                     alert("Niepoprawna odpowiedź! 😔");
-                    document.getElementById("pyt").value = "";
                 }
             }
             else if (aktualnyIndex == 3)
+            {
+                if (odpowiedz == "napoli")
+                {
+                    aktualnyIndex++;
+                    alert("Od teraz będzie ciężko 😬");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                    document.getElementById("pyt").value = "";
+                }
+            }
+            else if (aktualnyIndex == 4)
             {
                 if (odpowiedz == "vabene" || odpowiedz == "bene" || odpowiedz == "va")
                 {
@@ -165,9 +179,70 @@
                     alert("Niepoprawna odpowiedź! 😔");
                 }
             }
-            else if (aktualnyIndex == 4)
+            else if (aktualnyIndex == 5)
             {
-                if (odpowiedz == "sienna" || odpowiedz == "kzsienna" || odpowiedz == "baza" || odpowiedz == "bazacentrum")
+                if (odpowiedz == "tastybeastburger" || odpowiedz == "tastybeastburgers" || odpowiedz == "tastybeast" || odpowiedz == "tastyburger" || odpowiedz == "tastyburgers" || odpowiedz == "burgerywkrakowie" || odpowiedz == "beastburger" || odpowiedz == "beastburgers")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                }
+            }
+            else if (aktualnyIndex == 6)
+            {
+                if (odpowiedz == "dock19" || odpowiedz == "dock" || odpowiedz == "dock19bymateuszgessler" || odpowiedz == "dock19mateuszgessler" || odpowiedz == "mateuszgessler" || odpowiedz == "gessler")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                }
+            }
+            else if (aktualnyIndex == 7)
+            {
+                if (odpowiedz == "mercatobuffetrestaurant" || odpowiedz == "mercato" || odpowiedz == "mercatobuffet")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else if (odpowiedz == "zaton" || odpowiedz == "zatonholidayresort" || odpowiedz == "zatonrestauracja" || odpowiedz == "zatonbuffet" || odpowiedz == "obiadokolacja" || odpowiedz == "buffet")
+                {
+                    alert('Samo: "' + odpowiedz + '" nie wystarczy!');
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                }
+            }
+            else if (aktualnyIndex == 8)
+            {
+                if (odpowiedz == "kryształowa" || odpowiedz == "krysztalowa" || odpowiedz == "krysztalowagospodakuflowa" || odpowiedz == "kryształowagospodakuflowa")
+                {
+                    aktualnyIndex++;
+                    alert("Poprawna odpowiedź! ❤️");
+                    obraz.src = zdjecia[aktualnyIndex];
+                    document.getElementById("pyt").value = "";
+                }
+                else 
+                {
+                    alert("Niepoprawna odpowiedź! 😔");
+                }
+            }
+            else if (aktualnyIndex == 9)
+            {
+                if (odpowiedz == "złotastacja" || odpowiedz == "zlotastacja")
                 {
                     document.documentElement.innerHTML = `
                         <!DOCTYPE html>
