@@ -3,6 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
+    <link rel="stylesheet" href="../../css/style.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+    <title>Dzień 13</title>
+	<script>const haslo = ": Powrót króla";</script>
+	<script src="../../js/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <style>
+        :root
+        {
+            --rozmiar-tekstu: 11;
+        }
+
+        button.kupowanie
+        {
+            font-size: large;
+            padding: 1px 5px;
+            background-color: rgba(182,182,182,0.2);
+            display: inline;
+            appearance: none;
+            border: 1px dotted #b6b6b6;
+            outline: none;
+            box-shadow: none;
+            font-size: medium;
+            margin: 0;
+            font-family: 'Lato', sans-serif;
+            color: #b6b6b6;
+            border-radius: 5px;
+            transition: background-color 300ms ease, color 300ms ease;
+        }
+
+        p#wynik
+        {
+            font-size: large;
+        }
+
+        body , html
+        {
+            background-color: white;
+            background-image: none;
+        }
+
+        .calyEkran
+        {
+            position: relative;
+        }
+
+        .plusik
+        {
+            position: absolute;
+            color: #42ff75;
+            font-size: 2rem;
+            font-weight: bold;
+            pointer-events: none;
+            animation: wyskocz 0.7s ease-out forwards;
+        }
+
+        @keyframes wyskocz
+        {
+            0%
+            {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100%
+            {
+                opacity: 0;
+                transform: translateY(-70px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="calyEkran" style="padding: 0px; flex-direction: column;">
+            <button style="padding: 2px;" id="przycisk" onclick="klikniecie()">Kliknij sobie ></button>
+        </div>
+        <div class="sklep" style="width: 100%; background-color: rgba(12,24,24,.9); padding: 20px; display: flex; flex-direction: row; justify-content: space-evenly;">
+            <p id="wynik">Wynik: 0</p>
+            <button class="kupowanie" id="tenOdMnoznika" onclick="kupmno()">Ulepsz mnożnik (100 k)</button>
+            <button class="kupowanie" id="tenOdTla" onclick="kuptlo()">Kup tło (20 k)</button>
+            <button class="kupowanie" id="tenOdCzcionki" onclick="kupczc()">Kup lepszą czcionkę (50 k)</button>
+            <button class="kupowanie" id="tenOdPrzycisku" onclick="kupprz()">Kup lepszy przycisk (80 k)</button>
+            <button class="kupowanie" id="tenOdAutoclickera" onclick="kupaut()">Kup auto-klikera (100 k)</button>
+            <button class="kupowanie" id="tenOdAnimacji" onclick="kupani()">Kup animację (50 k)</button>
+        </div>
+	</main>
+    <script>
+        let klikniecia = 0;
+        let autoClicker = null;
+        let mnoznik = 1;
+        let animacje = 0;
+
+        //KLIKNIĘCIE
+        function klikniecie()
+        {
+            klikniecia=klikniecia+mnoznik;
+            document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+            if (animacje==1)
+            {
+                pokazPlus();
+            }
+        }
+
+        // BŁĄD
+        function pokazBlad(id)
+        {
+            const przycisk = document.getElementById(id);
+            przycisk.style.backgroundColor = "#ff0000";
+            setTimeout(() => {przycisk.style.backgroundColor = "";}, 300);
+        }
+        
+        // POKAŻ PLUSIK
+        function pokazPlus()
+        {
+            const kontener = document.querySelector(".calyEkran");
+            const plusik = document.createElement("span");
+            plusik.classList.add("plusik");
+            plusik.innerHTML = "+" + mnoznik;
+            plusik.style.left = (Math.random() * 20 + 40) + "%";
+            plusik.style.top = "40%";
+            kontener.appendChild(plusik);
+            setTimeout(() => {plusik.remove();}, 700);
+        }
+
+        // KUPOWANIE
+        // TŁO
+        function kuptlo()
+        {
+            if (klikniecia>=20)
+            {
+                klikniecia = klikniecia - 20;
+                document.body.style.backgroundImage = "url('../../img/tlo.jpg')";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("tenOdTla").style.display = "none";
+            }
+            else
+            {
+                pokazBlad("tenOdTla");
+            }
+        }
+
+        // CZCIONKA
+        function kupczc()
+        {
+            if (klikniecia>=50)
+            {
+                klikniecia = klikniecia - 50;
+                document.getElementById("przycisk").innerHTML = "<h1>Kliknij sobie ></h1>";
+                document.getElementById("przycisk").style.fontSize = "5rem";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("tenOdCzcionki").style.display = "none";
+            }
+            else
+            {
+                pokazBlad("tenOdCzcionki");
+            }
+        }
+
+        // PRZYCISK
+        function kupprz()
+        {
+            if (klikniecia>=80)
+            {
+                klikniecia = klikniecia - 80;
+                document.getElementById("przycisk").style.backgroundColor = "#123934";
+                document.getElementById("przycisk").style.outline = "#000000";
+                document.getElementById("przycisk").style.border = "none";
+                document.getElementById("przycisk").style.boxShadow = "5px 5px 5px rgba(0,0,0,0.7)";
+                document.getElementById("przycisk").style.borderRadius = "20px";
+                document.getElementById("przycisk").style.padding = "40px";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("tenOdPrzycisku").style.display = "none";
+            }
+            else
+            {
+                pokazBlad("tenOdPrzycisku");
+            }
+        }
+
+        // AUTOCLICKER
+        function kupaut()
+        {
+            if (klikniecia>=100)
+            {
+                klikniecia = klikniecia - 100;
+                document.getElementById("tenOdAutoclickera").style.display = "none";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                setInterval(() => {klikniecie();}, 1000);
+            }
+            else
+            {
+                pokazBlad("tenOdAutoclickera");
+            }
+        }
+
+        // ANIMACJE
+        function kupani()
+        {
+            if (klikniecia>=50)
+            {
+                klikniecia = klikniecia - 50;
+                document.getElementById("tenOdAnimacji").style.display = "none";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                fajerwerki();
+                animacje=1;
+            }
+            else
+            {
+                pokazBlad("tenOdAnimacji");
+            }
+        }
+
+        function kupmno()
+        {
+            if(klikniecia>=100)
+            {
+                klikniecia = klikniecia - 100;
+                document.getElementById("tenOdMnoznika").style.display = "none";
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                mnoznik = 2;
+            }
+            else
+            {
+                pokazBlad("tenOdMnoznika");
+            }
+        }
+    </script>
+=======
     <link rel="stylesheet" href="../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,5 +248,6 @@
     <main>
         
 	</main>
+>>>>>>> a790e52340a1b0abe2fd7f631251e8dc65668960
 </body>
 </html>
