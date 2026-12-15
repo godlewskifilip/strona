@@ -3,35 +3,1013 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 
     <title>Dzień 15</title>
-	<script>const haslo = "będę się chować";</script>
-	<script src="js/main.js" defer></script>
+	<script>const haslo = "";</script>
+	<!-- <script>const haslo = "będę się chować";</script> -->
+	<script src="../../js/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <style>
+        .lewy
+        {
+            height: 100%;
+            width: 30%;
+            padding: 2.5%;
+            min-height: 100vh;
+            background-color: #bbbbbb;
+            box-shadow: 5px 5px 5px #000000;
+            color: #121212;
+            background-image: url(papier.png);
+            background-position: center;
+            background-size: 300px;
+            background-repeat: repeat;
+            font-family: "Source Code Pro", monospace;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .prawy
+        {
+            height: 100%;
+            width: 70%;
+            padding: 5%;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+        
+        p
+        {
+            font-family: "Source Code Pro", monospace;
+            font-optical-sizing: auto;
+            font-size: medium;
+            font-weight: 300;
+        }
+
+        p b
+        {
+            font-weight: 700;
+        }
+        
+        input
+        {
+            display: inline;
+            appearance: none;
+            background: transparent;
+            border: none;
+            border-bottom: 2px dotted #121212;
+            outline: none;
+            box-shadow: none;
+            font-size: medium;
+
+            margin: 0;
+            padding: 0;
+
+            width: 4ch;
+            height: auto;
+
+            font-family: 'Source Code Pro', monospace;
+            color: #121212;
+
+            border-radius: 0;
+        }
+
+        .calyEkran
+        {
+            padding: 0%;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .krzyzowka
+        {
+            display: grid;
+            grid-template-columns: repeat(24, 30px);
+            grid-template-rows: repeat(16, 30px);
+        }
+
+        .krzyzowka div
+        {
+            outline: 1px solid black;
+            text-align: center;
+        }
+
+        .krzyzowka p
+        {
+            font-size: 20px;
+            padding: 0px;
+            margin: 0px;
+        }
+
+        h2#tytul2, h2#tytul3, h2#tytul4, h2#tytul5, h2#tytul6, h2#tytul7, h2#tytul8, h2#tytul9, h2#tytul10, h2#tytul11, h2#tytul12, h2#tytul13, h2#tytul14, h2#tytul15, h2#tytul16
+        {
+            display: none;
+        }
+
+        p#tekst2, p#tekst3, p#tekst4, p#tekst5, p#tekst6, p#tekst7, p#tekst8, p#tekst9, p#tekst10, p#tekst11, p#tekst12, p#tekst13, p#tekst14, p#tekst15, p#tekst16
+        {
+            display: none;
+        }
+
+        input#2, input#3, input#4, input#5, input#6, input#7, input#8, input#9, input#10, input#11, input#12, input#13, input#14, input#15, input#16
+        {
+            display: none;
+        }
+
+        p.krz1, p.krz2, p.krz3, p.krz4, p.krz5, p.krz6, p.krz7, p.krz8, p.krz9, p.krz10, p.krz11, p.krz12, p.krz13, p.krz14, p.krz15, p.krz16
+        {
+            display: none;
+        }
+
+        button
+        {
+            background: transparent;
+            background-color: transparent;
+            border-radius: 5px;
+            padding: 3px;
+            border: none;
+            outline: none;
+            margin: none;
+            font-family: Source Code Pro, monospace;
+            font-optical-sizing: auto;
+            font-size: medium;
+            transition: background-color 300ms ease, color 300ms ease;
+        }
+    </style>
 </head>
 <body>
-    <main>
-        JA CIEBIE BARDZIEJ
+    <div class="calyEkran">
+        <div class="lewy">
+            <h2 id="tytul1">Wdzięczność</h2>
+            <h2 id="tytul2">Walk On Water</h2>
+            <h2 id="tytul3">What A God</h2>
+            <h2 id="tytul4">Widzę dom</h2>
+            <h2 id="tytul5">Washed</h2>
+            <h2 id="tytul6">Who You Say I Am</h2>
+            <h2 id="tytul7">Ta rzeka daje nam życie</h2>
+            <h2 id="tytul8">Drżą ciemności</h2>
+            <h2 id="tytul9">her (Christmas Version)</h2>
+            <h2 id="tytul10">Surrounds Me</h2>
+            <h2 id="tytul11">Radujmy się w Nim</h2>
+            <h2 id="tytul12">Bóg przebudzenia</h2>
+            <h2 id="tytul13">Świeży powiew</h2>
+            <h2 id="tytul14">SOS</h2>
+            <h2 id="tytul15">More Than A Feeling</h2>
+            <h2 id="tytul16">Groby w ogrody</h2>
+            <p id="tekst1">
+                <br>Jakich użyć słów
+                <br>Jak wyrazić to
+                <br>Jak opisać mam
+                <br>Całą wdzięczność mą
+                <br><br>Mogę śpiewać Ci
+                <br>Co dzień inną pieśń
+                <br>Chociaż czuję, że
+                <br>To tak mała rzecz
+                <br><br><input type="text" id="input1" maxlength="21" style="width: 21ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(1)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst2">
+                <br>I'd rather slip walkin' on water
+                <br>Then spend my life wondering, what if
+                <br>Lord, if it's You, tell me to come
+                <br>'Cause You alone can tame the wildest wind
+                <br><br>I know I can make it
+                <br>'Cause it was Your voice that I heard
+                <br>So I'm steppin' out
+                <br>I'm steppin' out on Your word
+                <br><br>This is how you walk, how you <input type="text" id="input2" maxlength="13" style="width: 13ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(2)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst3">
+                <br>Who thought I'd find You at the lowest place?
+                <br>Who thought You'd feel me in the crowd?
+                <br>Who knew You make good of my mistakes?
+                <br>You're nothin' like I thought You were, You're better
+                <br><br>What a God, what a God
+                <br>What a God, what a God
+                <br>What a God, what a God
+                <br>Oh, it's who You are
+                <br>What a God, what a God
+                <br><br>I thought You'd show up for perfection
+                <br>'Cause what kind of God looks for the lost?
+                <br>They say it's over for a sinner
+                <br>Although You say, "No, it's not, no, it's not"
+                <br>You say, "No, it's not, no, it's not"
+                <br><br>What a God, what a God
+                <br>What a God, what a God
+                <br>What a God, what a God
+                <br>What a God, what a God
+                <br>What a God, what a God
+                <br><br>If the highest place I reach is at Your feet
+                <br>Then I've done it all
+                <br>If the best thing that I've seen is Your glory
+                <br>Then I've seen it all
+                <br>Your love has changed my life, forever satisfied
+                <br><input type="text" id="input3" maxlength="26" style="width: 26ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(3)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst4">
+                <br>Widzę dom w nim otwarte drzwi
+                <br>Ojciec czeka na mnie w nich
+                <br>Woła mnie wiem, że mogę wejść
+                <br>On opatrzy rany me
+                <br>Wiele bitew za mną jest
+                <br><br>To czas by ucztować
+                <br>W sercu mam pokój
+                <br>Gdy wokół wojna
+                <br>Na oczach moich wrogów
+                <br>Pan zastawia stół
+                <br><br>Strach nie ma wstępu do tego domu
+                <br>Oskarżyciele nie mają głosu
+                <br>Pan sam pokonał moich wrogów
+                <br><br>Będę <input type="text" id="input4" maxlength="9" style="width: 9ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(4)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst5">
+                <br>And I'm clean
+                <br>Sin was stained on me
+                <br>And shame was running deep
+                <br>But love was spilled on Calvary
+                <br>Oh, hallelujah, I'm clean
+                <br>And God, how can it be?
+                <br>I'm ransomed and redeemed
+                <br>And standing in Your victory
+                <br>Oh, hallelujah
+                <br><br>I've been washed in the water, washed in the blood
+                <br>I'm as good as new, oh, hallelujah
+                <br>I've been washed in the water, washed in the blood
+                <br>All because of You, oh, hallelujah
+                <br><br>I'm clean
+                <br>It's not what I have done
+                <br>But what You've done for me
+                <br>You paid it all upon that tree
+                <br>Oh, hallelujah, I'm clean
+                <br>Your love has overcome
+                <br>And Your mercy is supreme
+                <br>I'm dancing in Your victory
+                <br>Oh, hallelujah
+                <br><br>I've been washed in the water, washed in the blood
+                <br>I'm as good as new, oh, hallelujah
+                <br>I've been washed in the water, washed in the blood
+                <br>All because of You, oh, hallelujah
+                <br><br><input type="text" id="input5" maxlength="29" style="width: 29ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(5)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst6">
+                <br>Who am I that the highest King
+                <br>Would welcome me?
+                <br>I was lost but He brought me in
+                <br>Oh, His love for me
+                <br>Oh, His love for me
+                <br><br>Who the Son sets free
+                <br>Oh, is free indeed
+                <br>I'm a child of God
+                <br>Yes, I am
+                <br><br>Free at last, He has ransomed me
+                <br>His grace runs deep
+                <br>While I was a slave to sin
+                <br>Jesus died for me
+                <br>Yes, He died for me
+                <br><br>I am chosen
+                <br><br>Not forsaken
+                <br><input type="text" id="input6" maxlength="21" style="width: 21ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(6)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst7">
+                <br>Jest taka rzeka - dobro płynie nią
+                <br>Jest takie źródło, które daje moc
+                <br>I jest ocean głębszy niż strach
+                <br>Przypływ się zbliża, zbliża
+                <br><br>Jest taki strumień w głębi naszych serc
+                <br>Z Bożego serca w nasze wlewa się
+                <br>Nadchodzi niebo, już dosięga nas
+                <br>Przypływ się zbliża, zbliża
+                <br><br>Rzeka nieba, rzeka nieba
+                <br>Ogarnia nas
+                <br>Zalewa świat
+                <br><br>Ta <input type="text" id="input7" maxlength="20" style="width: 20ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(7)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst8">
+                <br>Ty uspokajasz sztorm
+                <br>Gdy wokół fale są
+                <br>Morze zna imię Twe
+                <br><br>Ty uspokajasz mnie
+                <br>Gdy burza we mnie jest
+                <br>Dobrze znam imię Twe 
+                <br><br><input type="text" id="input8" maxlength="10" style="width: 10ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(8)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst9">
+                <br>(Hold me close) Look me dead in my eyes
+                <br>(Dead in my eyes) 'Til the day that I die
+                <br>(Dead inside) I just wanna feel alive
+                <br>(With you, I'm alive) With you, I'm alive
+                <br>Fell in love, but it left me lonely
+                <br>Tried to trust, but it burned me slowly
+                <br>I didn't know what I was looking for
+                <br><br>'Til I found her
+                <br>I found her
+                <br><input type="text" id="input9" maxlength="11" style="width: 11ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(9)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst10">
+                <br>You have searched my heart oh God
+                <br>You have known my ways
+                <br>Every detail and every thought
+                <br>You reveal Your grace
+                <br>And call me deeper
+                <br><br>You will be the one I trust
+                <br>You will be the one I love
+                <br>Your goodness surrounds me
+                <br>Your goodness surrounds me
+                <br>You will never leave my side
+                <br>You will never change Your mind
+                <br>Your goodness surrounds me
+                <br>Your goodness surrounds me
+                <br><br>If the night brings a troubled heart
+                <br>Will You meet me there
+                <br>You light up every road I run
+                <br>All Your plans are good
+                <br>You're always faithful
+                <br><br>I'm gonna sing at the top of my lungs
+                <br>With all I am
+                <br>I'm singing Your <input type="text" id="input10" maxlength="6" style="width: 6ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(10)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst11">
+                <br>Wszystkie me uczucia i myśli
+                <br>W Twe ręce chcę dać
+                <br>Kiedy tak zachwycam się
+                <br>Tobą Wypełniasz mnie znów
+                <br><br>Dziś na twarzy mam uśmiech
+                <br>Dzięki Tobie mój Jezu
+                <br>Wielkie rzeczy czynisz
+                <br>Radość ta się nie kończy
+                <br>Jej źródłem jest Bóg
+                <br><br>Radujmy się w Nim, radujmy się w Nim
+                <br>Sercem i duszą z całych sił
+                <br>Jedynie z Bogiem życie ma sens
+                <br>Tam gdzie mój skarb, tam serce me
+                <br><br>Ooooo ooooo
+                <br>Moja radość w Tobie
+                <br>Ooooo ooooo
+                <br>Moja radość w Tobie jest
+                <br><br>Twoja miłość nigdy nie gaśnie
+                <br>I dobroć twą znam
+                <br>Nie chcę nigdy stracić zachwytu
+                <br>Tak cenny to dar
+                <br><br>Za twoją wielką miłość
+                <br>Twą dobroć, przebaczenie
+                <br>Za dotrzymane Słowo
+                <br>Mam powody, by <input type="text" id="input11" maxlength="10" style="width: 10ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(11)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst12">
+                <br>Nasz Bóg wszechmocny jest, On czyni cuda
+                <br>Ma nieskończoną moc
+                <br>Co kiedyś działo się i jeszcze więcej
+                <br>Może czynić wciąż
+                <br><br>Nie ma takiej góry
+                <br>Której Bóg nie umiałby przesunąć
+                <br>On ma wszelką moc
+                <br>Nie ma takiej duszy
+                <br>Której Bóg nie umiałby ocalić
+                <br>On ma wszelką moc
+                <br><br>On ciemną noc
+                <br>Zmienia w nowy dzień
+                <br>Zmienia w nowy dzień
+                <br><input type="text" id="input12" maxlength="16" style="width: 16ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(12)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst13">
+                <br>Panie nasz
+                <br>Przyjdź jak wiatr
+                <br>Ogień swój ześlij nam
+                <br>Duchu Święty Dotknij naszych serc
+                <br><br>Gdy żałujemy
+                <br>Naszych win
+                <br>Przebudzenia żar się tli
+                <br>Oddech Twój
+                <br>Niech rozpali nas
+                <br><br>Jak świeży powiew
+                <br>Jak zapach nieba
+                <br>Duchu Święty, przyjdź
+                <br>Duchu Święty, przyjdź
+                <br><br>Niech w sercach płonie
+                <br>Bojaźń Twa
+                <br>Oczyszcza je każdego dnia
+                <br>Ogień Twój Niech umacnia nas
+                <br><br>My, Twój kościół
+                <br>Chcemy nieść
+                <br>Światu wokół
+                <br>Światło Twe
+                <br>Przyjdź Królestwo Twe
+                <br>Modlimy się
+                <br><br>Duchu Święty, przyjdź
+                <br>Duchu Święty, przyjdź
+                <br>Duchu Święty, przyjdź
+                <br>Duchu Święty, przyjdź
+                <br><br>Niech popłynie pieśń
+                <br>Z rozpalonych serc
+                <br>Słychać już, jak wiatr
+                <br><input type="text" id="input13" maxlength="19" style="width: 19ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(13)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst14">
+                <br>Keep a low-profile
+                <br>Whippin' 'round town, windows down
+                <br>Hanging out with my bestie (Yeah)
+                <br>And I got two car seats in the back
+                <br>So you know a couple spots lookin' messy (Yeah)
+                <br><input type="text" id="input14" maxlength="20" style="width: 20ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(14)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst15">
+                <br>Huh
+                <br>Huh
+                <br>I used to be a <input type="text" id="input15" maxlength="5" style="width: 5ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(15)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+            <p id="tekst16">
+                <br>Cały ten świat
+                <br>Nie dał mi spełnienia
+                <br>Ziemski mój skarb
+                <br>Niewiele jest wart
+                <br>Przeminie jak wiatr
+                <br><br>Lecz odkąd Cię znam
+                <br>Żyję już na nowo
+                <br>Nie trzeba mi nic
+                <br>Bo kochasz mnie Ty
+                <br>Więc wszystko już mam
+                <br><br>Wiem, że nie ma nikogo jak Ty
+                <br>O, <input type="text" id="input16" maxlength="6" style="width: 6ch";>
+                <br><br>
+                <button class="przycisk" onclick="sprawdz(16)">
+                    <h2 style="font-size: medium;">Sprawdź</h2>
+                </button>
+            </p>
+        </div>
+        <div class="prawy">
+            <div class="krzyzowka">
+                <div style="background-color: #122424; grid-column-start: 1; grid-row-start: 1;"><p class="krz1">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 2; grid-row-start: 1;"><p class="krz1">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 1;"><p class="krz1">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 1;"><p class="krz1"><b>j</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 1;"><p class="krz1">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 1;"><p class="krz1">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 1;"><p class="krz1">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 1;"><p class="krz1">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 1;"><p class="krz1">j</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 1;"><p class="krz1">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 1;"><p class="krz1">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 1;"><p class="krz1">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 1;"><p class="krz1">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 1;"><p class="krz1">j</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 1;"><p class="krz1">e</p></div>
 
-        J wieje, wieje, wieje
-        A 
-        C 
-        I Waving at the
-        E nie ma
-        B 
-        I więc podnoszę me ręce
-        E 
-        B 
-        A 
-        R praise (surrounds me)
-        D blind (more than a feeling)
-        Z dziękować
-        I 
-        E 
-        J 
-	</main>
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 2;"><p class="krz2">I</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 2;"><p class="krz2"><b>a</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 2;"><p class="krz2">m</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 2;"><p class="krz2">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 2;"><p class="krz2">h</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 2;"><p class="krz2">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 2;"><p class="krz2">Y</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 2;"><p class="krz2">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 2;"><p class="krz2">u</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 2;"><p class="krz2">s</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 2;"><p class="krz2">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 2;"><p class="krz2">y</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 2;"><p class="krz2">I</p></div>
+                <div style="background-color: #122424; grid-column-start: 16; grid-row-start: 2;"><p class="krz2">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 17; grid-row-start: 2;"><p class="krz2">m</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 3;"><p class="krz3">'</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 3;"><p class="krz3"><b>C</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 3;"><p class="krz3">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 3;"><p class="krz3">s</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 3;"><p class="krz3">Y</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 3;"><p class="krz3">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 3;"><p class="krz3">u</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 3;"><p class="krz3">t</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 3;"><p class="krz3">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 3;"><p class="krz3">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 3;"><p class="krz3">k</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 3;"><p class="krz3">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 3;"><p class="krz3">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 16; grid-row-start: 3;"><p class="krz3">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 17; grid-row-start: 3;"><p class="krz3">y</p></div>
+                <div style="background-color: #122424; grid-column-start: 18; grid-row-start: 3;"><p class="krz3">m</p></div>
+                <div style="background-color: #122424; grid-column-start: 19; grid-row-start: 3;"><p class="krz3">y</p></div>
+                <div style="background-color: #122424; grid-column-start: 20; grid-row-start: 3;"><p class="krz3">s</p></div>
+                <div style="background-color: #122424; grid-column-start: 21; grid-row-start: 3;"><p class="krz3">h</p></div>
+                <div style="background-color: #122424; grid-column-start: 22; grid-row-start: 3;"><p class="krz3">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 23; grid-row-start: 3;"><p class="krz3">m</p></div>
+                <div style="background-color: #122424; grid-column-start: 24; grid-row-start: 3;"><p class="krz3">e</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 1; grid-row-start: 4;"><p class="krz4">W</p></div>
+                <div style="background-color: #122424; grid-column-start: 2; grid-row-start: 4;"><p class="krz4">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 4;"><p class="krz4">v</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 4;"><p class="krz4"><b>i</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 4;"><p class="krz4">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 4;"><p class="krz4">g</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 4;"><p class="krz4">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 4;"><p class="krz4">t</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 4;"><p class="krz4">t</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 4;"><p class="krz4">h</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 4;"><p class="krz4">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 4;"><p class="krz4">p</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 4;"><p class="krz4">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 4;"><p class="krz4">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 4;"><p class="krz4">p</p></div>
+                <div style="background-color: #122424; grid-column-start: 16; grid-row-start: 4;"><p class="krz4">l</p></div>
+                <div style="background-color: #122424; grid-column-start: 17; grid-row-start: 4;"><p class="krz4">e</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 2; grid-row-start: 5;"><p class="krz5">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 5;"><p class="krz5">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 5;"><p class="krz5"><b>e</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 5;"><p class="krz5">m</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 5;"><p class="krz5">a</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 6;"><p class="krz6"><b>B</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 6;"><p class="krz6">ó</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 6;"><p class="krz6">g</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 6;"><p class="krz6">p</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 6;"><p class="krz6">r</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 6;"><p class="krz6">z</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 6;"><p class="krz6">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 6;"><p class="krz6">b</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 6;"><p class="krz6">u</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 6;"><p class="krz6">d</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 6;"><p class="krz6">z</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 6;"><p class="krz6">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 16; grid-row-start: 6;"><p class="krz6">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 17; grid-row-start: 6;"><p class="krz6">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 18; grid-row-start: 6;"><p class="krz6">a</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 7;"><p class="krz7">W</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 7;"><p class="krz7"><b>i</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 7;"><p class="krz7">ę</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 7;"><p class="krz7">c</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 7;"><p class="krz7">p</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 7;"><p class="krz7">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 7;"><p class="krz7">d</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 7;"><p class="krz7">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 7;"><p class="krz7">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 7;"><p class="krz7">s</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 7;"><p class="krz7">z</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 7;"><p class="krz7">ę</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 7;"><p class="krz7">m</p></div>
+                <div style="background-color: #122424; grid-column-start: 16; grid-row-start: 7;"><p class="krz7">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 17; grid-row-start: 7;"><p class="krz7">r</p></div>
+                <div style="background-color: #122424; grid-column-start: 18; grid-row-start: 7;"><p class="krz7">ę</p></div>
+                <div style="background-color: #122424; grid-column-start: 19; grid-row-start: 7;"><p class="krz7">c</p></div>
+                <div style="background-color: #122424; grid-column-start: 20; grid-row-start: 7;"><p class="krz7">e</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 2; grid-row-start: 8;"><p class="krz8">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 8;"><p class="krz8">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 8;"><p class="krz8"><b>e</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 8;"><p class="krz8">l</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 8;"><p class="krz8">b</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 8;"><p class="krz8">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 8;"><p class="krz8">ć</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 8;"><p class="krz8">G</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 8;"><p class="krz8">o</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 9;"><p class="krz9"><b>b</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 9;"><p class="krz9">l</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 9;"><p class="krz9">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 9;"><p class="krz9">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 9;"><p class="krz9">d</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 10;"><p class="krz10">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 10;"><p class="krz10"><b>a</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 10;"><p class="krz10">l</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 10;"><p class="krz10">k</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 10;"><p class="krz10">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 10;"><p class="krz10">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 10;"><p class="krz10">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 10;"><p class="krz10">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 10;"><p class="krz10">t</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 10;"><p class="krz10">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 10;"><p class="krz10">r</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 11;"><p class="krz11">p</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 11;"><p class="krz11"><b>r</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 11;"><p class="krz11">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 11;"><p class="krz11">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 11;"><p class="krz11">s</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 11;"><p class="krz11">e</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 2; grid-row-start: 12;"><p class="krz12">G</p></div>
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 12;"><p class="krz12">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 12;"><p class="krz12"><b>d</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 12;"><p class="krz12">Y</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 12;"><p class="krz12">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 12;"><p class="krz12">u</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 12;"><p class="krz12">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 12;"><p class="krz12">r</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 12;"><p class="krz12">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 12;"><p class="krz12">m</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 12;"><p class="krz12">y</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 12;"><p class="krz12">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 12;"><p class="krz12">v</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 12;"><p class="krz12">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 16; grid-row-start: 12;"><p class="krz12">r</p></div>
+                <div style="background-color: #122424; grid-column-start: 17; grid-row-start: 12;"><p class="krz12">y</p></div>
+                <div style="background-color: #122424; grid-column-start: 18; grid-row-start: 12;"><p class="krz12">t</p></div>
+                <div style="background-color: #122424; grid-column-start: 19; grid-row-start: 12;"><p class="krz12">h</p></div>
+                <div style="background-color: #122424; grid-column-start: 20; grid-row-start: 12;"><p class="krz12">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 21; grid-row-start: 12;"><p class="krz12">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 22; grid-row-start: 12;"><p class="krz12">g</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 13;"><p class="krz13">d</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 13;"><p class="krz13"><b>z</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 13;"><p class="krz13">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 13;"><p class="krz13">ę</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 13;"><p class="krz13">k</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 13;"><p class="krz13">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 13;"><p class="krz13">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 13;"><p class="krz13">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 13;"><p class="krz13">ć</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 14;"><p class="krz14">w</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 14;"><p class="krz14"><b>i</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 14;"><p class="krz14">t</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 14;"><p class="krz14">h</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 14;"><p class="krz14">o</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 14;"><p class="krz14">u</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 14;"><p class="krz14">t</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 14;"><p class="krz14">h</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 14;"><p class="krz14">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 14;"><p class="krz14">r</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 2; grid-row-start: 15;"><p class="krz15">r</p></div>
+                <div style="background-color: #122424; grid-column-start: 3; grid-row-start: 15;"><p class="krz15">z</p></div>
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 15;"><p class="krz15"><b>e</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 15;"><p class="krz15">k</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 15;"><p class="krz15">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 15;"><p class="krz15">d</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 15;"><p class="krz15">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 15;"><p class="krz15">j</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 15;"><p class="krz15">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 15;"><p class="krz15">n</p></div>
+                <div style="background-color: #122424; grid-column-start: 12; grid-row-start: 15;"><p class="krz15">a</p></div>
+                <div style="background-color: #122424; grid-column-start: 13; grid-row-start: 15;"><p class="krz15">m</p></div>
+                <div style="background-color: #122424; grid-column-start: 14; grid-row-start: 15;"><p class="krz15">ż</p></div>
+                <div style="background-color: #122424; grid-column-start: 15; grid-row-start: 15;"><p class="krz15">y</p></div>
+                <div style="background-color: #122424; grid-column-start: 16; grid-row-start: 15;"><p class="krz15">c</p></div>
+                <div style="background-color: #122424; grid-column-start: 17; grid-row-start: 15;"><p class="krz15">i</p></div>
+                <div style="background-color: #122424; grid-column-start: 18; grid-row-start: 15;"><p class="krz15">e</p></div>
+
+                <div style="background-color: #122424; grid-column-start: 4; grid-row-start: 16;"><p class="krz16"><b>J</b></p></div>
+                <div style="background-color: #122424; grid-column-start: 5; grid-row-start: 16;"><p class="krz16">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 6; grid-row-start: 16;"><p class="krz16">z</p></div>
+                <div style="background-color: #122424; grid-column-start: 7; grid-row-start: 16;"><p class="krz16">u</p></div>
+                <div style="background-color: #122424; grid-column-start: 8; grid-row-start: 16;"><p class="krz16">J</p></div>
+                <div style="background-color: #122424; grid-column-start: 9; grid-row-start: 16;"><p class="krz16">e</p></div>
+                <div style="background-color: #122424; grid-column-start: 10; grid-row-start: 16;"><p class="krz16">z</p></div>
+                <div style="background-color: #122424; grid-column-start: 11; grid-row-start: 16;"><p class="krz16">u</p></div>
+            </div>
+        </div>
+        <script>
+            let krz1 = document.getElementsByClassName("krz1");
+            let krz2 = document.getElementsByClassName("krz2");
+            let krz3 = document.getElementsByClassName("krz3");
+            let krz4 = document.getElementsByClassName("krz4");
+            let krz5 = document.getElementsByClassName("krz5");
+            let krz6 = document.getElementsByClassName("krz6");
+            let krz7 = document.getElementsByClassName("krz7");
+            let krz8 = document.getElementsByClassName("krz8");
+            let krz9 = document.getElementsByClassName("krz9");
+            let krz10 = document.getElementsByClassName("krz10");
+            let krz11 = document.getElementsByClassName("krz11");
+            let krz12 = document.getElementsByClassName("krz12");
+            let krz13 = document.getElementsByClassName("krz13");
+            let krz14 = document.getElementsByClassName("krz14");
+            let krz15 = document.getElementsByClassName("krz15");
+            let krz16 = document.getElementsByClassName("krz16");
+            function pokazBlad(pytanie)
+            {
+                const przycisk = document.querySelector(`#tekst${pytanie} .przycisk`);
+                przycisk.style.backgroundColor = "#ff0000";
+                setTimeout(() => {przycisk.style.backgroundColor = "";}, 300);
+            }
+
+            function pokazLiterki(numer)
+            {
+                document.querySelectorAll(".krz" + numer).forEach(litera => {
+                    litera.style.display = "block";
+                });
+            }
+
+            function sprawdz(pytanie)
+            {
+                let odpowiedz = document.getElementById("input" + pytanie).value.trim().toLowerCase().replace(/\s/g, "");
+                if (pytanie == 1)
+                {
+                    if (odpowiedz == "więcpodnoszęmeręce" || odpowiedz == "wiecpodnoszemerece" || odpowiedz == "więcpodnoszęmerece" || odpowiedz == "więcpodnoszemerecę" || odpowiedz == "wiecpodnoszęmeręce")
+                    {
+                        document.getElementById("tekst1").style.display = "none";
+                        document.getElementById("tytul1").style.display = "none";
+                        document.getElementById("tekst2").style.display = "block";
+                        document.getElementById("tytul2").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(7);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 2)
+                {
+                    if (odpowiedz == "walkonwater")
+                    {
+                        document.getElementById("tekst2").style.display = "none";
+                        document.getElementById("tytul2").style.display = "none";
+                        document.getElementById("tekst3").style.display = "block";
+                        document.getElementById("tytul3").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(10);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 3)
+                {
+                    if (odpowiedz == "godyouaremyeverything" || odpowiedz == "god" || odpowiedz == "god,youaremyeverything")
+                    {
+                        document.getElementById("tekst3").style.display = "none";
+                        document.getElementById("tytul3").style.display = "none";
+                        document.getElementById("tekst4").style.display = "block";
+                        document.getElementById("tytul4").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(12);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 4)
+                {
+                    if (odpowiedz == "dziękować" || odpowiedz == "dziekowac" || odpowiedz == "dziękowac" || odpowiedz == "dziekować" || odpowiedz == "dziękował" || odpowiedz == "dziekowal" || odpowiedz == "dziekował" || odpowiedz == "dziękowal")
+                    {
+                        document.getElementById("tekst4").style.display = "none";
+                        document.getElementById("tytul4").style.display = "none";
+                        document.getElementById("tekst5").style.display = "block";
+                        document.getElementById("tytul5").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(13);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 5)
+                {
+                    if (odpowiedz == "`causeyoutookawaymyshame" || odpowiedz == "'causeyoutookawaymyshame" || odpowiedz == "causeyoutookawaymyshame" || odpowiedz == "youtookawaymyshame")
+                    {
+                        document.getElementById("tekst5").style.display = "none";
+                        document.getElementById("tytul5").style.display = "none";
+                        document.getElementById("tekst6").style.display = "block";
+                        document.getElementById("tytul6").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(3);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 6)
+                {
+                    if (odpowiedz == "iamwhoyousayiam")
+                    {
+                        document.getElementById("tekst6").style.display = "none";
+                        document.getElementById("tytul6").style.display = "none";
+                        document.getElementById("tekst7").style.display = "block";
+                        document.getElementById("tytul7").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(2);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 7)
+                {
+                    if (odpowiedz == "rzekadajenamżycie")
+                    {
+                        document.getElementById("tekst7").style.display = "none";
+                        document.getElementById("tytul7").style.display = "none";
+                        document.getElementById("tekst8").style.display = "block";
+                        document.getElementById("tytul8").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(15);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 8)
+                {
+                    if (odpowiedz == "jezujezu" || odpowiedz == "jezu,jezu")
+                    {
+                        document.getElementById("tekst8").style.display = "none";
+                        document.getElementById("tytul8").style.display = "none";
+                        document.getElementById("tekst9").style.display = "block";
+                        document.getElementById("tytul9").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(16);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 9)
+                {
+                    if (odpowiedz == "withouther")
+                    {
+                        document.getElementById("tekst9").style.display = "none";
+                        document.getElementById("tytul9").style.display = "none";
+                        document.getElementById("tekst10").style.display = "block";
+                        document.getElementById("tytul10").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(14);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 10)
+                {
+                    if (odpowiedz == "praise")
+                    {
+                        document.getElementById("tekst10").style.display = "none";
+                        document.getElementById("tytul10").style.display = "none";
+                        document.getElementById("tekst11").style.display = "block";
+                        document.getElementById("tytul11").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(11);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 11)
+                {
+                    if (odpowiedz == "wielbićgo" || odpowiedz == "wielbicgo")
+                    {
+                        document.getElementById("tekst11").style.display = "none";
+                        document.getElementById("tytul11").style.display = "none";
+                        document.getElementById("tekst12").style.display = "block";
+                        document.getElementById("tytul12").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(8);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 12)
+                {
+                    if (odpowiedz == "bógprzebudzenia" || odpowiedz == "bogprzebudzenia")
+                    {
+                        document.getElementById("tekst12").style.display = "none";
+                        document.getElementById("tytul12").style.display = "none";
+                        document.getElementById("tekst13").style.display = "block";
+                        document.getElementById("tytul13").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(6);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 13)
+                {
+                    if (odpowiedz == "wieje,wieje,wieje" || odpowiedz == "wiejewiejewieje")
+                    {
+                        document.getElementById("tekst13").style.display = "none";
+                        document.getElementById("tytul13").style.display = "none";
+                        document.getElementById("tekst14").style.display = "block";
+                        document.getElementById("tytul14").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(1);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 14)
+                {
+                    if (odpowiedz == "wavingatthepeople" || odpowiedz == "wavingatthe")
+                    {
+                        document.getElementById("tekst14").style.display = "none";
+                        document.getElementById("tytul14").style.display = "none";
+                        document.getElementById("tekst15").style.display = "block";
+                        document.getElementById("tytul15").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(4);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 15)
+                {
+                    if (odpowiedz == "blind" || odpowiedz == "black")
+                    {
+                        document.getElementById("tekst15").style.display = "none";
+                        document.getElementById("tytul15").style.display = "none";
+                        document.getElementById("tekst16").style.display = "block";
+                        document.getElementById("tytul16").style.display = "block";
+                        fajerwerki();
+                        pokazLiterki(9);
+                    }
+                    else
+                    {
+                        pokazBlad(pytanie);
+                    }
+                }
+                else if (pytanie == 16)
+                {
+                    if (odpowiedz == "niema")
+                    {
+                        fajerwerki();
+                        pokazLiterki(5);
+                        alert("Udało ci się! ❤️")
+                    }
+                }
+            }
+        </script>
+	</div>
 </body>
 </html>
