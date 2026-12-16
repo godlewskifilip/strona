@@ -95,12 +95,6 @@
             box-shadow: none;
             cursor: default;
         }
-
-        #puzzleInfo
-        {
-            margin-top: 20px;
-            font-size: 18px;
-        }
     </style>
 </head>
 <body>
@@ -111,7 +105,6 @@
             </div>
             <div class="panel">
                 <div class="panel-wew">
-                    <h2 style="font-size: xx-large;" id="puzzleInfo">Przeciągaj elementy myszką na planszę.</h2>
                     <div id="puzzlePieces" class="puzzle-pieces"></div>
                 </div>
             </div>
@@ -124,7 +117,6 @@
 
         const plansza = document.getElementById("puzzleBoard");
         const elementy = document.getElementById("puzzlePieces");
-        const info = document.getElementById("puzzleInfo");
 
         let ulozone = 0;
         let wygrana = false;
@@ -236,14 +228,10 @@
                 }
             });
 
-            document.getElementById("puzzleInfo").innerHTML =
-                `Poprawnie ułożone: ${ulozone}/${liczbaPuzzli}`;
-
             // Wygrana
             if (ulozone === liczbaPuzzli && !wygrana)
             {
                 wygrana = true;
-                info.textContent = "Udało się! ❤️ Wszystkie puzzle ułożone!";
                 document.getElementById("powygranej").textContent =
                     ".puzzle-slot.correct { outline: 0px !important; }";
 
