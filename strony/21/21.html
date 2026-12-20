@@ -111,7 +111,6 @@
             </div>
             <div class="panel">
                 <div class="panel-wew">
-                    <h2 style="font-size: xx-large;" id="puzzleInfo">Przeciągaj elementy myszką na planszę.</h2>
                     <div id="puzzlePieces" class="puzzle-pieces"></div>
                 </div>
             </div>
@@ -240,10 +239,6 @@
             if (ulozone === liczbaPuzzli && !wygrana)
             {
                 wygrana = true;
-                info.textContent = "Udało się! ❤️ Wszystkie puzzle ułożone!";
-                document.getElementById("powygranej").textContent =
-                    ".puzzle-slot.correct { outline: 0px !important; }";
-
                 alert("Udało Ci się ułożyć nasze zdjęcie! ❤️");
                 fajerwerki();
             }

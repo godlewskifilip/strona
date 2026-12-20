@@ -8,7 +8,7 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
 
-    <title>Dzień 19</title>
+    <title id="tytul">Dzień 19</title>
 	<script>const haslo = "WielkiFinał(bezspacji)";</script>
 	<script src="../../js/main.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
@@ -57,9 +57,29 @@
             animation: wyskocz 0.7s ease-out forwards;
         }
 
-        #tenOdMnoznika2 , #tenOdMnoznika3 , #tenOdMnoznika4
+        #tenOdMnoznika2 , #tenOdMnoznika3 , #tenOdMnoznika4 , #tenOdKota , #tenOdAutoclickera2 , #kotprzycisk , #tenOdFriends1 , #tenOdFriends2 , #tenOdFriends3 , #tenOdFriends4 , #tenOdFriends5 , #tenOdFriends6 , #tenOdTytulu , #tenOdReklam , #sise , #tenOdBonusow , #tenOdPigeon
         {
             display: none;
+        }
+
+        #przyjaciel1 , #przyjaciel2 , #przyjaciel3 , #przyjaciel4 , #przyjaciel5 , #przyjaciel6
+        {
+            display: none;
+            position: absolute;
+            width: 662px;
+            height: 300px;
+            z-index: 9999;
+            top: calc(100% - 300px);
+            left: calc(100% - 662px);
+            border-radius: 20px 0px 0px 0px;
+        }
+
+        #sise
+        {
+            display: none;
+            position: absolute;
+            z-index: 9999;
+            left: 10%;
         }
 
         @keyframes wyskocz
@@ -81,22 +101,44 @@
     <main>
         <div class="calyEkran" style="padding: 0px; flex-direction: column;">
             <button style="padding: 2px;" id="przycisk" onclick="klikniecie()">Kliknij sobie ></button>
+            <button style="border: none; outline: none; background: none;" id="kotprzycisk" onclick="klikniecie()"><img style="height: 200px; border-radius: 15px;" src="kot.gif"></button>
+            <img src="1.png" id="przyjaciel1">
+            <img src="2.png" id="przyjaciel2">
+            <img src="3.png" id="przyjaciel3">
+            <img src="4.png" id="przyjaciel4">
+            <img src="5.png" id="przyjaciel5">
+            <img src="6.png" id="przyjaciel6">
+            <img src="67.gif" id="sise">
         </div>
         <div class="sklep" style="width: 100%; background-color: rgba(12,24,24,.9); padding: 20px; display: flex; flex-direction: row; justify-content: space-evenly;">
             <p id="wynik">Wynik: 0</p>
-            <p id="pmnoznik">Mnożnik: 1</p>
-            <p id="pmnoznik">Poziom auto-klikera: 0</p>
-            <button class="kupowanie" id="tenOdMnoznika1" onclick="kupmno(1)">Ulepsz mnożnik (100 k)</button>
-            <button class="kupowanie" id="tenOdMnoznika2" onclick="kupmno(2)">Ulepsz mnożnik (200 k)</button>
-            <button class="kupowanie" id="tenOdMnoznika3" onclick="kupmno(3)">Ulepsz mnożnik (500 k)</button>
-            <button class="kupowanie" id="tenOdMnoznika4" onclick="kupmno(4)">Ulepsz mnożnik (1000 k)</button>
-            <button class="kupowanie" id="tenOdAutoclickera" onclick="kupaut()">Kup auto-klikera (100 k)</button>
+            <p id="pmnoznik">Mnożnik: 1/5</p>
+            <p id="pautoclk">Poziom auto-klikera: 0/2</p>
+            <p id="pfajnosc">Poziom fajności: 0/10</p>
         </div>
         <div class="sklep" style="width: 100%; background-color: rgba(12,24,24,.9); padding: 0px 20px 20px 20px; display: flex; flex-direction: row; justify-content: space-evenly;">
+            <button class="kupowanie" id="tenOdMnoznika1" onclick="kupmno(1)">Ulepsz mnożnik (100 k)</button>
+            <button class="kupowanie" id="tenOdMnoznika2" onclick="kupmno(2)">Ulepsz mnożnik (200 k)</button>
+            <button class="kupowanie" id="tenOdMnoznika3" onclick="kupmno(3)">Ulepsz mnożnik (300 k)</button>
+            <button class="kupowanie" id="tenOdMnoznika4" onclick="kupmno(4)">Ulepsz mnożnik (400 k)</button>
+            <button class="kupowanie" id="tenOdAutoclickera" onclick="kupaut(1)">Kup auto-klikera (100 k)</button>
+            <button class="kupowanie" id="tenOdAutoclickera2" onclick="kupaut(2)">Ulepsz auto-klikera (1000 k)</button>
             <button class="kupowanie" id="tenOdTla" onclick="kuptlo()">Kup tło (20 k)</button>
+            <button class="kupowanie" id="tenOdReklam" onclick="kuprek()">Kup reklamy (0 k)</button>
             <button class="kupowanie" id="tenOdCzcionki" onclick="kupczc()">Kup lepszą czcionkę (50 k)</button>
+            <button class="kupowanie" id="tenOdTytulu" onclick="kuptyt()">Zmień tytuł strony (5 k)</button>
             <button class="kupowanie" id="tenOdPrzycisku" onclick="kupprz()">Kup lepszy przycisk (80 k)</button>
+            <button class="kupowanie" id="tenOdBonusow" onclick="kupbon()">Kup bonusy (25 k)</button>
             <button class="kupowanie" id="tenOdAnimacji" onclick="kupani()">Kup animację (50 k)</button>
+            <button class="kupowanie" id="tenOdKota" onclick="kupkot()">Kup bongo kota (250 k)</button>
+            <button class="kupowanie" id="tenOdFriends1" onclick="kupfri(1)">Kup przyjaciela (10 k)</button>
+            <button class="kupowanie" id="tenOdFriends2" onclick="kupfri(2)">Kup przyjaciela (20 k)</button>
+            <button class="kupowanie" id="tenOdFriends3" onclick="kupfri(3)">Kup przyjaciela (30 k)</button>
+            <button class="kupowanie" id="tenOdFriends4" onclick="kupfri(4)">Kup przyjaciela (40 k)</button>
+            <button class="kupowanie" id="tenOdFriends5" onclick="kupfri(5)">Kup przyjaciela (50 k)</button>
+            <button class="kupowanie" id="tenOdFriends6" onclick="kupfri(6)">Kup przyjaciela (60 k)</button>
+            <button class="kupowanie" id="tenOdFajnosci" onclick="kupfaj()">Dokup fajność (100 k)</button>
+            <button class="kupowanie" id="tenOdPigeon" onclick="kuppig()">Ulepsz fajność (500 k)</button>
         </div>
 	</main>
     <script>
@@ -104,15 +146,77 @@
         let autoClicker = null;
         let mnoznik = 1;
         let animacje = 0;
+        let czykot = 0;
+        let fajnosc = 0;
+        let bonusy = 0;
+        let progres = 0;
 
         //KLIKNIĘCIE
         function klikniecie()
         {
-            klikniecia=klikniecia+mnoznik;
-            document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
-            if (animacje==1)
+            if (bonusy == 0)
             {
-                pokazPlus();
+                klikniecia=klikniecia+mnoznik;
+                if (animacje==1)
+                {
+                    pokazPlus();
+                }
+            }
+            else
+            {
+                const szansa = Math.floor(Math.random() * 25);
+                if (szansa == 0)
+                {
+                    const temp = mnoznik
+                    mnoznik = 67;
+                    klikniecia=klikniecia+mnoznik;
+                    pokazPlus();
+                    mnoznik = temp;
+                }
+                else
+                {
+                    klikniecia=klikniecia+mnoznik;
+                    if (animacje==1)
+                    {
+                        pokazPlus();
+                    }
+                }
+            }
+            document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+            if (klikniecia != 67)
+            {
+                document.getElementById("sise").style.display = "none";
+            }
+            else
+            {
+                document.getElementById("sise").style.display = "block";
+            }
+            if (progres == 8)
+            {
+                progres = 100;
+                document.getElementById("tenOdPigeon").style.display = "block";
+            }
+        }
+
+        // PIGEON
+        function kuppig()
+        {
+            if (klikniecia >= 500)
+            {
+                klikniecia = klikniecia - 500;
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("pfajnosc").innerHTML = `Poziom fajności: 11/11`;
+                document.getElementById("tenOdPigeon").style.display = "none";
+                const pigeon = new Audio("pigeon.mp3");
+                pigeon.currentTime = 0;
+                pigeon.play();
+                fajerwerki();
+                const interwal2 = setInterval(() => {fajerwerki();}, 1000);
+                pigeon.addEventListener("ended", () => {clearInterval(interwal2);});
+            }
+            else
+            {
+                pokazBlad("tenOdPigeon")
             }
         }
 
@@ -122,6 +226,12 @@
             const przycisk = document.getElementById(id);
             przycisk.style.backgroundColor = "#ff0000";
             setTimeout(() => {przycisk.style.backgroundColor = "";}, 300);
+        }
+
+        // BONGO KOT
+        function bongokot()
+        {
+            document.getElementById("tenOdKota").style.display = "block";
         }
         
         // POKAŻ PLUSIK
@@ -147,6 +257,16 @@
                 document.body.style.backgroundImage = "url('../../img/tlo.jpg')";
                 document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                 document.getElementById("tenOdTla").style.display = "none";
+                document.getElementById("tenOdReklam").style.display = "block";
+                czykot = czykot + 1;
+                if (czykot == 3)
+                {
+                    bongokot();
+                }
+                if (animacje==1)
+                {
+                    fajerwerki();
+                }
             }
             else
             {
@@ -164,6 +284,16 @@
                 document.getElementById("przycisk").style.fontSize = "5rem";
                 document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                 document.getElementById("tenOdCzcionki").style.display = "none";
+                document.getElementById("tenOdTytulu").style.display = "block";
+                czykot = czykot + 1;
+                if (czykot == 3)
+                {
+                    bongokot();
+                }
+                if (animacje==1)
+                {
+                    fajerwerki();
+                }
             }
             else
             {
@@ -185,6 +315,16 @@
                 document.getElementById("przycisk").style.padding = "40px";
                 document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                 document.getElementById("tenOdPrzycisku").style.display = "none";
+                document.getElementById("tenOdBonusow").style.display = "block";
+                czykot = czykot + 1;
+                if (czykot == 3)
+                {
+                    bongokot();
+                }
+                if (animacje==1)
+                {
+                    fajerwerki();
+                }
             }
             else
             {
@@ -192,19 +332,71 @@
             }
         }
 
-        // AUTOCLICKER
-        function kupaut()
+        // BONGOKOT
+        function kupkot()
         {
-            if (klikniecia>=100)
+            if (klikniecia>=250)
             {
-                klikniecia = klikniecia - 100;
-                document.getElementById("tenOdAutoclickera").style.display = "none";
+                klikniecia = klikniecia - 250;
                 document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
-                setInterval(() => {klikniecie();}, 1000);
+                document.getElementById("tenOdKota").style.display = "none";
+                document.getElementById("przycisk").style.display = "none";
+                document.getElementById("kotprzycisk").style.display = "block";
+                progres = progres + 1;
+                if (animacje==1)
+                {
+                    fajerwerki();
+                }
             }
             else
             {
-                pokazBlad("tenOdAutoclickera");
+                pokazBlad("tenOdKota");
+            }
+        }
+
+        // AUTOCLICKER
+        function kupaut(poziom)
+        {
+            if (poziom == 1)
+            {
+                if (klikniecia>=100)
+                {
+                    klikniecia = klikniecia - 100;
+                    document.getElementById("tenOdAutoclickera").style.display = "none";
+                    document.getElementById("tenOdAutoclickera2").style.display = "block";
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    document.getElementById("pautoclk").innerHTML = `Poziom auto-klikera: 1/2`;
+                    setInterval(() => {klikniecie();}, 1000);
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdAutoclickera");
+                }
+            }
+            else if (poziom == 2)
+            {
+                if (klikniecia>=1000)
+                {
+                    klikniecia = klikniecia - 1000;
+                    document.getElementById("tenOdAutoclickera2").style.display = "none";
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    setInterval(() => {klikniecie();}, 200);
+                    document.getElementById("pautoclk").innerHTML = `Poziom auto-klikera: 2/2`;
+                    document.getElementById("tenOdFriends1").style.display = "block";
+                    progres = progres + 1;
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdAutoclickera2");
+                }
             }
         }
 
@@ -218,6 +410,7 @@
                 document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                 fajerwerki();
                 animacje=1;
+                progres = progres + 1;
             }
             else
             {
@@ -225,6 +418,236 @@
             }
         }
 
+        // PRZYJACIELE
+        function kupfri(poziom)
+        {
+            if (poziom == 1)
+            {
+                if (klikniecia >= 10)
+                {
+                    klikniecia = klikniecia - 10;
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    document.getElementById("tenOdFriends1").style.display = "none";
+                    document.getElementById("tenOdFriends2").style.display = "block";
+                    document.getElementById("przyjaciel1").style.display = "block";
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdFriends1")
+                }
+            }
+            else if (poziom == 2)
+            {
+                if (klikniecia >= 20)
+                {
+                    klikniecia = klikniecia - 20;
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    document.getElementById("tenOdFriends2").style.display = "none";
+                    document.getElementById("tenOdFriends3").style.display = "block";
+                    document.getElementById("przyjaciel2").style.display = "block";
+                    document.getElementById("przyjaciel1").style.display = "none";
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdFriends2")
+                }
+            }
+            else if (poziom == 3)
+            {
+                if (klikniecia >= 30)
+                {
+                    klikniecia = klikniecia - 30;
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    document.getElementById("tenOdFriends3").style.display = "none";
+                    document.getElementById("tenOdFriends4").style.display = "block";
+                    document.getElementById("przyjaciel3").style.display = "block";
+                    document.getElementById("przyjaciel2").style.display = "none";
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdFriends3")
+                }
+            }
+            else if (poziom == 4)
+            {
+                if (klikniecia >= 40)
+                {
+                    klikniecia = klikniecia - 40;
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    document.getElementById("tenOdFriends4").style.display = "none";
+                    document.getElementById("tenOdFriends5").style.display = "block";
+                    document.getElementById("przyjaciel4").style.display = "block";
+                    document.getElementById("przyjaciel3").style.display = "none";
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdFriends4")
+                }
+            }
+            else if (poziom == 5)
+            {
+                if (klikniecia >= 50)
+                {
+                    klikniecia = klikniecia - 50;
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    document.getElementById("tenOdFriends5").style.display = "none";
+                    document.getElementById("tenOdFriends6").style.display = "block";
+                    document.getElementById("przyjaciel5").style.display = "block";
+                    document.getElementById("przyjaciel4").style.display = "none";
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdFriends5");
+                }
+            }
+            else if (poziom == 6)
+            {
+                if (klikniecia >= 60)
+                {
+                    klikniecia = klikniecia - 60;
+                    document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                    document.getElementById("tenOdFriends6").style.display = "none";
+                    document.getElementById("przyjaciel6").style.display = "block";
+                    document.getElementById("przyjaciel5").style.display = "none";
+                    progres = progres + 1;
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
+                }
+                else
+                {
+                    pokazBlad("tenOdFriends6")
+                }
+            }
+        }
+
+        // FAJNOŚĆ
+        function kupfaj()
+        {
+            if (klikniecia >= 100)
+            {
+                klikniecia = klikniecia - 100;
+                fajnosc = fajnosc + 1;
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("pfajnosc").innerHTML = `Poziom fajności: ` + fajnosc + "/10";
+                if (fajnosc == 10)
+                {
+                    document.getElementById("tenOdFajnosci").style.display = "none";
+                    const dzinadzi = new Audio("10na10.mp3");
+                    dzinadzi.currentTime = 0;
+                    dzinadzi.play();
+                    fajerwerki();
+                    const interwal = setInterval(() => {fajerwerki();}, 1000);
+                    dzinadzi.addEventListener("ended", () => {clearInterval(interwal);});
+                    dzinadzi.addEventListener("ended", () => {progres = progres + 1;});
+                }
+                if (animacje==1 && fajnosc!=10)
+                {
+                    fajerwerki();
+                }
+            }
+            else
+            {
+                pokazBlad("tenOdFajnosci")
+            }
+        }
+
+        // KUP TYTUL
+        function kuptyt()
+        {
+            if (klikniecia >= 5)
+            {
+                klikniecia = klikniecia - 5;
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                const zadTyt=prompt("Podaj tytuł strony: ");
+                document.getElementById("tytul").innerHTML = zadTyt;
+                document.getElementById("tenOdTytulu").style.display = "none";
+                progres = progres + 1;
+                if (animacje==1)
+                {
+                    fajerwerki();
+                }
+            }
+            else
+            {
+                pokazBlad("tenOdTytulu");
+            }
+        }
+
+        // KUP REKLAMY
+        function losowyKomunikat()
+        {
+            const komunikaty = [
+                "Ten jeden niedrogi lek pomniejszy twój portfel, ale powiększy twój problem!",
+                "WŁĄCZAMY NISKIE CENY",
+                "Masz dosyć reklam? Zainwestuj w Spotify Premium, wtedy będziesz miała tylko dosyć kolejnej subskrypcji",
+                "Chce Pani skorzystać z promocji i aktywować Empik Premium za 70 zł? Na codzień jest taniej",
+                "Powiększamy o dodatkowe kawałki kurczaka, dolewkę lub sosy?",
+                "Nie uregulowałaś płatności za ten dzień Kalendarza Adwentowego. Kliknij tutaj, aby zapłacić >",
+                "Choć do Rossmann! W naszej drogiej drogerii znajdziesz kosmetyki i nie tylko! Bo sprzedajemy wszystko co możemy :D",
+                "Skorzystaj z oferty połączeń naszych linii kolejowych! Kup bilet już dzisiaj, przyjedź na dworzec już jutro i wsiądź do pociągu 279 minut później!",
+                "Konferencja nasza.misja, która odbędzie się 06-07.03.2027 będzie super.",
+                "Zapraszamy do Kamiennej Góry! Oto lista poowdów, dla których warto tam pojechać: 1. Olcia tam mieszka. Dziękujemy za uwagę."
+            ];
+            const losowyNumer = Math.floor(Math.random() * komunikaty.length);
+            alert(komunikaty[losowyNumer]);
+        }
+
+        function kuprek()
+        {
+            function nastepnyKomunikat()
+            {
+                losowyKomunikat();
+                const czas = Math.floor(Math.random() * 7000) + 8000;
+                setTimeout(nastepnyKomunikat, czas);
+            }
+            nastepnyKomunikat();
+            document.getElementById("tenOdReklam").style.display = "none";
+        }
+
+        // BONUSY
+        function kupbon()
+        {
+            if (klikniecia >= 25)
+            {
+                klikniecia = klikniecia - 25;
+                document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
+                document.getElementById("tenOdBonusow").style.display = "none";
+                bonusy = 1;
+                progres = progres + 1;
+                if (animacje==1)
+                {
+                    fajerwerki();
+                }
+            }
+            else
+            {
+                pokazBlad("tenOdBonusow");
+            }
+        }
+
+        // MNOZNIK
         function kupmno(poziom)
         {
             if (poziom == 1)
@@ -236,7 +659,11 @@
                     document.getElementById("tenOdMnoznika2").style.display = "block";
                     document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                     mnoznik = 2;
-                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik;
+                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik + `/5`;
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
                 }
                 else
                 {
@@ -252,7 +679,11 @@
                     document.getElementById("tenOdMnoznika3").style.display = "block";
                     document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                     mnoznik = 3;
-                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik;
+                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik + `/5`;
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
                 }
                 else
                 {
@@ -261,14 +692,18 @@
             }
             else if (poziom == 3)
             {
-                if(klikniecia>=500)
+                if(klikniecia>=300)
                 {
-                    klikniecia = klikniecia - 500;
+                    klikniecia = klikniecia - 300;
                     document.getElementById("tenOdMnoznika3").style.display = "none";
                     document.getElementById("tenOdMnoznika4").style.display = "block";
                     document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                     mnoznik = 4;
-                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik;
+                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik + `/5`;
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
                 }
                 else
                 {
@@ -277,13 +712,18 @@
             }
             else
             {
-                if(klikniecia>=1000)
+                if(klikniecia>=400)
                 {
-                    klikniecia = klikniecia - 1000;
+                    klikniecia = klikniecia - 400;
                     document.getElementById("tenOdMnoznika4").style.display = "none";
                     document.getElementById("wynik").innerHTML = `Wynik: ` + klikniecia;
                     mnoznik = 5;
-                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik;
+                    document.getElementById("pmnoznik").innerHTML = `Mnożnik: ` + mnoznik + `/5`;
+                    progres = progres + 1;
+                    if (animacje==1)
+                    {
+                        fajerwerki();
+                    }
                 }
                 else
                 {
