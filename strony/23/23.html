@@ -3,18 +3,465 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=block" rel="stylesheet">
 
-    <title>Dzień #####</title>
-	<script>const haslo = "#####";</script>
-	<script src="js/main.js" defer></script>
+    <title>Dzień 23</title>
+	<script>const haslo = "tlt";</script>
+	<script src="../../js/main.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <style>
+        *
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body
+        {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Lato', sans-serif;
+        }
+
+        main
+        {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .opcja
+        {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+
+            transition: width 0.5s ease;
+        }
+
+        .opcja img
+        {
+            width: 500px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            outline-color: #000000;
+            outline-width: 5px;
+        }
+
+        .opcja h2
+        {
+            font-size: 72px;
+            text-shadow: 3px 3px 1px #000000;
+            -webkit-text-stroke-color: #000000;
+            -webkit-text-stroke-width: 3px;
+            font-weight: bolder;
+            text-align: center;
+            width: 90%;
+            overflow-wrap: break-word;
+            line-height: 1.15;
+        }
+
+        #czerwony
+        {
+            background-color: #e53935;
+        }
+
+        #niebieski
+        {
+            background-color: #1565c0;
+        }
+
+        main:hover .opcja
+        {
+            width: 45%;
+        }
+
+        main .opcja:hover
+        {
+            width: 55%;
+        }
+        
+        .intro
+        {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            color: white;
+            pointer-events: none;
+            animation: introAnimation 1.5s ease-in-out 5s forwards;
+            text-align: center;
+            padding: 15px;
+            background-color: white;
+            border-radius: 25px;
+        }
+
+        #lub
+        {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 99;
+            width: 400px;
+        }
+
+        #lub img
+        {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .intro h3
+        {
+            font-size: 128px;
+            font-weight: bolder;
+            text-shadow: 7px 7px 1px #000000;
+            -webkit-text-stroke-color: #000000;
+            -webkit-text-stroke-width: 5px;
+            letter-spacing: -10px;
+        }
+
+        @keyframes introAnimation
+        {
+            from
+            {
+                top: 50%;
+                opacity: 1;
+            }
+
+            to
+            {
+                top: -20%;
+                opacity: 0;
+            }
+        }
+    </style>
 </head>
 <body>
+    <audio id="backgroundMusic" loop>
+        <source src="muzyka.mp3" type="audio/mpeg">
+    </audio>
+    <div class="intro" id="intro">
+        <h3>
+            TO LUB TO:
+            <br>NASZA WERSJA
+        </h3>
+    </div>
+    <div class="lub" id="lub">
+        <img src="lub.png">
+    </div>
     <main>
-        
-	</main>
+        <div class="opcja" id="czerwony" onclick="kliknij('czerwony')">
+            <h2 id="tytul-czerwony">Ice coffee</h2>
+            <img id="obraz-czerwony" src="1.jpg" alt="Czerwony">
+        </div>
+        <div class="opcja" id="niebieski" onclick="kliknij('niebieski')">
+            <h2 id="tytul-niebieski">Ice tea</h2>
+            <img id="obraz-niebieski" src="2.jpg" alt="Niebieski">
+        </div>
+    </main>
+        <script>
+            const intro = document.getElementById("intro");
+            intro.addEventListener("animationend", () => {intro.remove();});
+            const music = document.getElementById("backgroundMusic");
+            music.volume = 0.5;
+            document.addEventListener("click", function () {music.play();}, {once: true});
+            let poziom = 1;
+            const poziomy = [
+                {
+                    czerwony: {
+                        tytul: "Ice coffee",
+                        obraz: "1.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Ice tea",
+                        obraz: "2.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Poranki",
+                        obraz: "3.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Wieczory",
+                        obraz: "4.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Zwierzątka",
+                        obraz: "5.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Roślinki",
+                        obraz: "6.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Słuchanie muzyki",
+                        obraz: "7.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Czytanie książek",
+                        obraz: "8.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Słodkie przekąski",
+                        obraz: "9.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Słone przekąski",
+                        obraz: "10.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Matching zdjęcie profilowe",
+                        obraz: "11.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Tatuaż z imieniem partnera",
+                        obraz: "12.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Hot Wings",
+                        obraz: "13.png"
+                    },
+                    niebieski: {
+                        tytul: "H&S Strips",
+                        obraz: "14.png"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Sabro",
+                        obraz: "15.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Blues",
+                        obraz: "16.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "20 rolek dziennie od partnera",
+                        obraz: "17.jpg"
+                    },
+                    niebieski: {
+                        tytul: "20 głosówek dziennie od partnera",
+                        obraz: "18.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Słuchanie 1 znakomitego albumu codziennie przez tydzień",
+                        obraz: "19.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Wysłuchanie kiepskiego albumu (raz)",
+                        obraz: "20.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Zmiana, podczas której jest duży ruch",
+                        obraz: "21.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Zmiana, podczas której jest mały ruch",
+                        obraz: "22.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Otwarcie (poranna zmiana)",
+                        obraz: "23.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Zamknięcie (wieczorna zmiana)",
+                        obraz: "24.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Wyspa Totalnej Porażki",
+                        obraz: "25.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Niesamowity Świat Gumballa",
+                        obraz: "26.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Spider-Man: Brand New Day",
+                        obraz: "27.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Project Hail Mary",
+                        obraz: "28.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Domowe kino",
+                        obraz: "29.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Domowa siłownia",
+                        obraz: "30.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Osobisty sprzątacz",
+                        obraz: "31.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Osobisty kucharz",
+                        obraz: "32.jpg"
+                    },
+                    poprawna: "niebieski"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Możliwość oddychania pod wodą",
+                        obraz: "33.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Możliwość rozmawiania ze zwierzętami",
+                        obraz: "34.jpg"
+                    },
+                    poprawna: "czerwony"
+                },
+
+                {
+                    czerwony: {
+                        tytul: "Cynamonki",
+                        obraz: "35.jpg"
+                    },
+                    niebieski: {
+                        tytul: "Masło orzechowe",
+                        obraz: "36.jpg"
+                    },
+                    poprawna: "czerwony"
+                }
+            ];
+
+            function nastepny()
+            {
+                poziom++;
+                if (poziom > poziomy.length)
+                {
+                    poziom--;
+                    return;
+                }
+                const dane = poziomy[poziom - 1];
+                document.getElementById("tytul-czerwony").textContent = dane.czerwony.tytul;
+                document.getElementById("obraz-czerwony").src = dane.czerwony.obraz;
+                document.getElementById("tytul-niebieski").textContent = dane.niebieski.tytul;
+                document.getElementById("obraz-niebieski").src = dane.niebieski.obraz;
+                console.log("Aktualny poziom:", poziom);
+            }
+
+            function kliknij(opcja)
+            {
+                const dane = poziomy[poziom - 1];
+
+                if (opcja === dane.poprawna)
+                {
+
+                    fajerwerki();
+                }
+                if (poziom === 18)
+                {
+                    koniec();
+                    return;
+                }
+
+                nastepny();
+            }
+
+            function koniec()
+            {
+                document.documentElement.innerHTML = `
+                        <!DOCTYPE html>
+                        <html lang="pl">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                            <link rel="stylesheet" href="../../css/style.css">
+                            <link rel="preconnect" href="https://fonts.googleapis.com">
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                            <link rel="preconnect" href="https://fonts.googleapis.com">
+                            <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                            <link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+                            <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+                            <title>Koniec!</title>
+                        </head>
+                        <body style="display: block !important;">
+                            <main>
+                                <div class="calyEkran">
+                                    <h1 style="background-color: rgba(12,24,24,.9); padding: 20px 50px 20px 20px; border-radius: 20px;">Koniec!</h1>
+                                </div>
+                            </main>
+                        </body>
+                    `;
+                fajerwerki();
+            }
+        </script>
 </body>
 </html>
